@@ -70,3 +70,42 @@ The script automatically downloads `shd_train.h5.gz` and `shd_test.h5.gz` from t
 ## Files
 - `shd_stage1_bench.py`: Zero-sync GPU-vectorized PyTorch benchmark script (exact run code).
 - `results/shd_stage1_results.json`: Full 3-seed per-seed and aggregated metrics + internal dynamics.
+
+---
+
+## Stage 1.5 Fusion Benchmark: Topo-DGSN (HSCN P1 Frontend + Rank-Preserving C-DGSN)
+
+Tests whether fusing **HSCN's topological sparse `W1-W2` frontend (`T1 -> P1`)** with **rank-preserving, silence-safe C-DGSN layers (`L1 -> L2`, 100% identical hyperparameters across L1/L2)** simultaneously resolves Stage 1's two bottlenecks on the **exact same verbatim SHD loader, probes (`P1`, `P2`, `Gap`, `SHD-20`), and 3 seeds (`1, 2, 3`)**.
+
+### Reproduction (NVIDIA Tesla T4, 1387.7s total)
+
+```bash
+python3 shd_stage15_bench.py --data-dir ./shd_data --seeds 1 2 3 --batch-streams 96 --out-json ./results/shd_stage15_results.json
+```
+
+### Stage 1.5 Main Results Table (3-Seed Mean ± Std, Exact Same Probes as Stage 1)
+
+| Model / Layer | P1 Final (%) | P1 Tail-50ms (%) | P2 Tail-50ms `[0/10/20/35/50]` (%) | P2 `T_1/2` (bins) | Gap `[50/150/250/400ms]` (%) | PR (P1) | SHD-20 Aux (%) |
+|---|---:|---:|---|---:|---|---:|---:|
+| TopoDGSN_P1 (224d) | 58.37 ± 0.44 | 58.74 ± 2.05 | 68.1 / 55.0 / 53.0 / 50.4 / 50.1 | 7.0 | 56.3 / 59.4 / 59.5 / 54.7 | 4.1 | 31.3 |
+| TopoDGSN_L1 (160d) | 82.73 ± 0.44 | 83.02 ± 0.42 | 69.3 / 64.2 / 59.7 / 56.2 / 55.5 | 20.9 | 64.0 / 62.1 / 58.8 / 55.4 | 28.4 | 40.1 |
+| **TopoDGSN_L2 (160d)** | 81.54 ± 1.26 | **82.34 ± 1.38** | 68.2 / 68.0 / 62.1 / **57.1 / 54.0** | **28.9** | 64.7 / 63.8 / 61.4 / 57.2 | **28.3** | **38.4** |
+| TopoDGSN_TopFrozen_L2 | 81.62 ± 0.28 | 82.42 ± 1.21 | 67.5 / 67.2 / 62.5 / 55.8 / 53.2 | 28.7 | 62.6 / 62.6 / 62.4 / 58.2 | 28.2 | 41.9 |
+| TopoDGSN_AllFrozen_L2 | 59.77 ± 1.67 | 61.91 ± 2.59 | 66.8 / 57.2 / 56.1 / 51.1 / 49.6 | 11.3 | 56.5 / 53.5 / 55.7 / 55.2 | 81.3 | 22.6 |
+| **TopoDGSN_384_L2 (112d, D_tot=384)** | **84.77 ± 2.00** | **85.08 ± 1.98** | 70.0 / 70.0 / 62.3 / 55.7 / **54.5** | 23.5 | 67.3 / 63.2 / 62.1 / 58.5 | **21.5** | **38.3** |
+| TopoDGSN_384_TopFrz_L2 | 82.49 ± 1.83 | 83.27 ± 0.70 | 69.5 / 70.9 / 61.0 / 54.6 / 52.4 | 22.2 | 66.2 / 65.2 / 63.1 / 58.9 | 20.7 | 44.9 |
+| HSCN_P2 (same-run) | 62.87 ± 2.64 | 70.37 ± 2.36 | 71.4 / 69.6 / 59.9 / 53.1 / 51.0 | 19.5 | 64.9 / **69.0** / 60.8 / 60.6 | 2.7 | 38.7 |
+| ESN (`rho=0.96`, same-run) | 63.03 ± 2.06 | 62.22 ± 2.75 | 62.8 / 67.8 / 62.7 / 53.9 / 51.2 | 30.2 | 66.0 / 66.5 / 65.5 / 62.2 | 8.9 | 29.9 |
+| LMU_Oracle40 (same-run ref) | 64.40 ± 1.31 | 66.53 ± 1.48 | 67.1 / 63.7 / **72.5 / 63.5** / 50.8 | 31.1 | 64.8 / 69.7 / 64.4 / 56.9 | 19.7 | 23.7 |
+
+### Stage 1.5 Objective Verdict Against Pre-Locked Criteria: **PARTIAL PASS (4 Passed, 3 Failed)**
+
+- **PASSED**:
+  1. **Participation Rank (`>= 15% d`)**: `TopoDGSN_L2` = `28.3 / 160` (`17.7%`), `TopoDGSN_384_L2` = `21.5 / 112` (`19.2%`) — F4 rank collapse completely resolved.
+  2. **Phoneme Discrimination (`SHD-20 >= 35%`)**: `TopoDGSN_L2` = `38.4%`, `TopoDGSN_384_L2` = `38.3%` (up `+18.4 pp` over pure C-DGSN, matching HSCN_P2 `38.7%`).
+  3. **Natural-Speech Order (`P1 >= 72.8%`)**: `TopoDGSN_L2` = `82.3%`, `TopoDGSN_384_L2` = `85.1%` (`+9.5 to +12.3 pp` above Stage 1 record, `+15.8 to +18.6 pp` above `LMU_Oracle40`).
+  4. **Long-Suffix Order (`P2 S=35..50`)**: `TopoDGSN_L2` beats `HSCN_P2` (`+4.0 pp` at `S=35`), `ESN` (`+3.2 pp` at `S=35`), `TopoDGSN_AllFrozen` (`+6.04 pp` at `S=35`), and beats `LMU_Oracle40` at `S=50` (`54.0%` vs `50.8%`, `+3.3 pp`).
+- **FAILED (Root-Cause Diagnosed)**:
+  1. **Top-layer predictor plasticity isolation (`TopoDGSN_L2 - TopFrozen_L2 >= +3.0 pp` at `S=35`)**: Only `+1.38 ± 1.74 pp` (`+1.18 pp` for `384`). Root cause: in high-rank 160d whitened space (`PR=28.3` vs Stage 1's `PR=5.0`), a global 1-pass linear delta predictor fails to cut Euclidean norm below threshold (`pred_adv` dropped from `45-58%` to `4.7%`, dilation `1.34x`).
+  2. **Mid/Long Active-Speech Suffix (`P2 S=20..35`)**: `TopoDGSN_L2` (`62.1% / 57.1%`) ties/loses to `ESN` at `S=20` (`62.7%`) and still trails `LMU_Oracle40` (`72.5% / 63.5%`) because weak predictive suppression (`4.7%`) cannot lock out active speech `C`.
+  3. **Silence Gap (`Gap-150ms >= 70.9%`)**: `TopoDGSN_L2` = `63.8%` (below same-run `HSCN_P2` `69.0%`). Root cause: when the unpredictable 8-bin `tail` arrives after silence, full-open surprise gating applies multiplicative rotation `R(v_tail)` right before final readout, rotating the `A||B` linear boundary across random tails.
