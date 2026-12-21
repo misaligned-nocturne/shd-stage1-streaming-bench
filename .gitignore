@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+shd_data/
+*.h5
+*.gz
+.env
+token.json
+*.log
