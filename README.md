@@ -164,3 +164,53 @@ python3 shd_stage16_bench.py --data-dir ./shd_data --seeds 1 2 3 --batch-streams
 ### Stage 1.6 Files
 - `shd_stage16_bench.py`: Reproducible GPU-vectorized PyTorch Stage 1.6 benchmark script.
 - `results/shd_stage16_results.json`: Full 3-seed per-seed and aggregated metrics + diagnostics.
+
+---
+
+## Stage 1.7 Closing-Gate Benchmark: EC-LaguerreDGSN (`D_tot = 384`)
+
+Tests **Event-Clocked Orthonormal Schur-Laguerre Predictive Cascade (`ECLag_384`, `P1=128 [8x16] -> L1=128 [M=32 x K=4] -> L2=128 [M=32 x K=4]`, strict `D_tot = 384`, 100% identical equations & hyperparameters across L1/L2, zero hardcoded slow clocks)** on the **exact same verbatim SHD loader, Gate-0 confound-free probes (`Static=50.00%, Last=50.00%`), and 3 seeds (`1, 2, 3`)** as Stages 1 / 1.5 / 1.6.
+
+### Key Architectural Breakthroughs vs Stage 1.6
+1. **Exact Orthonormal Schur-Laguerre Lattice (`K=4` taps per spatial channel)**: Replaces circular unitary ring shift `R_shift` with an exact `O(2)` Schur-Laguerre orthogonal cascade (`carry_0 = sqrt(g/(2-g))*v`, `[[1-g, s], [s, -(1-g)]]`), giving exact DC gain `= 1.0`, exact impulse orthogonality `<L_j, L_k> = delta_{jk}*g/(2-g)`, zero wrap-around aliasing, and exact `0.00e+00` silence-freeze drift.
+2. **Smooth Bayesian/Kalman Power-Law Surprise Gate (`gamma = p_chg * (0.18 + 0.82 * rho^2)`)**: Eliminates Stage 1.6's hard ReLU deadzone (`theta_surp = 0.58`), preventing `L2` over-closure (`tau_eff` moved from `328.8` into `31.8`, `L2/L1 = 3.11x` emergent dilation).
+3. **Causal Fast-Envelope Presence Gate + Dual Presence/Motion Silence Freeze**: Fixes a hidden frontend bug shared by Stages 1.5–1.6 where `T1`'s slow offset trace `zm` (`0.85^t`) emitted unit-norm phantom spikes through `P1` during 150–400ms silence gaps (`SilenceFreeze drift: L1=0.00e+00, L2=0.00e+00`).
+
+### Reproduction (NVIDIA Tesla T4, 1002.3s total)
+```bash
+python3 shd_stage17_bench.py --data-dir ./shd_data --seeds 1 2 3 --batch-streams 96 --out-json ./results/shd_stage17_results.json
+```
+
+### Stage 1.7 Main Results Table (3-Seed Mean ± Std, Verbatim Probes)
+
+| Model / Layer | P1 Final (%) | P1 Tail-50ms (%) | P2 Tail-50ms `[0/10/20/35/50]` (%) | P2 `T_1/2` (bins) | Gap `[50/150/250/400ms]` (%) | PR (P1) | SHD-20 Aux (%) |
+|---|---:|---:|---|---:|---|---:|---:|
+| ECLag_384_P1 (128d) | 58.69 ± 1.02 | 58.88 ± 1.35 | 70.7 / 57.7 / 54.6 / 50.6 / 49.9 | 8.1 | 57.5 / 61.5 / 60.2 / 54.3 | 2.9 | 34.86 |
+| ECLag_384_L1 (128d) | 83.84 ± 0.29 | 86.59 ± 0.52 | 74.2 / 70.4 / 66.9 / 61.8 / 58.6 | 32.8 | 69.5 / 68.1 / 64.8 / 68.6 | 20.1 | 36.53 |
+| **ECLag_384_L2 (128d, D_tot=384)** | **93.71 ± 1.40** | **93.04 ± 1.50** | **73.7** / 68.5 / **67.9 / 66.6 / 68.2** | **50.0** | 66.9 / **68.8** / 64.6 / **68.9** | **23.3** | 25.29 |
+| ECLag_384_TopFrz_L1 (128d) | 77.60 ± 2.11 | 79.86 ± 1.55 | 72.9 / 69.8 / 67.3 / 59.4 / 56.2 | 30.9 | 70.4 / 68.2 / 64.8 / 68.0 | 14.7 | **41.94** |
+| ECLag_384_TopFrz_L2 (128d) | 88.43 ± 1.05 | 88.20 ± 0.39 | 70.0 / 68.3 / 67.4 / 65.1 / 61.0 | 47.8 | **70.8** / 67.6 / 66.0 / **70.1** | 16.8 | 36.76 |
+| ECLag_384_AllFrz_L2 (128d) | 74.69 ± 2.85 | 74.76 ± 1.79 | 61.5 / 60.5 / 62.1 / 53.1 / 51.3 | 26.9 | 61.4 / 58.2 / 60.4 / 60.0 | 38.4 | 23.95 |
+| HSCN_P2 (same-run) | 62.87 ± 2.64 | 70.37 ± 2.36 | 71.4 / 69.6 / 59.9 / 53.1 / 51.0 | 19.5 | 64.9 / **69.0** / 60.8 / 60.6 | 2.7 | 38.65 |
+| ESN (`rho=0.96`, same-run) | 63.03 ± 2.06 | 62.22 ± 2.75 | 62.8 / 67.8 / 62.7 / 53.9 / 51.2 | 30.2 | 66.0 / 66.5 / 65.5 / 62.2 | 8.9 | 29.94 |
+| LMU_Oracle40 (same-run ref) | 64.40 ± 1.31 | 66.53 ± 1.48 | 67.1 / 63.7 / **72.5** / 63.5 / 50.8 | 31.1 | 64.8 / **69.7** / 64.4 / 56.9 | 19.7 | 23.72 |
+
+**Emergent Timescale Dilation (0 NaN/Inf, `max|h| <= 1.92 < 2.0`):**
+- `ECLag_384`: `L1 tau_eff = 10.2 ± 0.1` (`g=0.1777, pred_adv=30.7%, R2=21.2%`) -> `L2 tau_eff = 31.8 ± 0.4` (`g=0.0572, pred_adv=99.6%, R2=76.8%`) => **`3.11 ± 0.04x`** emergent dilation.
+- `ECLag_384_TopFrz`: `L1 tau_eff = 7.1` -> `L2 tau_eff = 6.4` (`0.90x`, `pred_adv = 0.0%`).
+
+### Stage 1.7 Objective Verdict Against Pre-Locked Graduation Gate: **FAIL (4 Passed, 3 Failed)**
+
+- **PASSED (4/7)**:
+  1. **`P1 >= 85.0%`**: **`93.71 ± 1.40%` / `93.04 ± 1.50%`** (new series record; `+5.28 ± 1.39 pp` over `TopFrz_L2`, `+27.2 pp` over `LMU_Oracle40`).
+  2. **`P2@50 >= 60.0%`**: **`68.24 ± 2.10%`** (`+7.24 ± 2.08 pp` over `TopFrz_L2` across all 3 seeds, **`+17.47 ± 2.37 pp`** over `LMU_Oracle40`, `T_1/2 = 50.0` ceiling on all 3 seeds).
+  3. **`P2@20` beats `HSCN_P2` & `ESN` and approaches `LMU_Oracle40`**: **`67.89 ± 1.56%`** (`+7.98 pp` vs `HSCN_P2`, `+5.20 pp` vs `ESN`, `-4.60 pp` vs `LMU_Oracle40`), AND **surpasses `LMU_Oracle40` at `P2@35` (`66.60%` vs `63.49%`, `+3.11 ± 0.64 pp`, all 3 seeds)**.
+  4. **`PR >= 15% d` (`19.2/128`) & boundedness**: `23.3 ± 1.5 / 128` (**`18.2% d`**), `0 NaN/Inf`, `max|h| = 1.92 / 1.81`.
+- **FAILED (3/7 — Root Causes Diagnosed)**:
+  1. **`SHD-20 >= 40.0%` — FAIL (`25.29 ± 1.48%`)**: Although `TopFrz_L1` reached `41.94%`, `ECLag_L2` dropped to `25.29%` because `M = 32` spatial channels x `K = 4` taps at `tau = 31.8` places taps `k=1,2,3` beyond a 70-bin spoken digit, leaving 20-class digit classification bottlenecked on only ~32 spatial dims of tap 0.
+  2. **`P2@35 Full - TopFrz >= +3.0 pp` — FAIL (`+1.51 ± 1.85 pp`, seeds `-0.80 / +1.60 / +3.73`)**: Because two stacked `K = 4` Schur-Laguerre layers (`8` cascaded stages) already reach `S=35` even when frozen (`TopFrz_L2 = 65.09%`, beating `LMU_Oracle40`), online predictive plasticity only opens its decisive gap at `S=50` (`+7.24 ± 2.08 pp`) and `P1` (`+5.28 ± 1.39 pp`).
+  3. **`Gap-150ms >= 70.9%` — NEAR-MISS FAIL (`68.84 ± 1.52%`, `-2.06 pp` short)**: Huge `+7.08 pp` jump over Stage 1.6 (`61.76%`), matching same-run `HSCN_P2` (`69.00%`) and beating `HSCN_P2` by `+8.31 pp` and `LMU_Oracle40` by `+12.00 pp` at `Gap-400ms` (`68.91%`), but `M = 32` spatial width left `Gap-150ms` ~2 pp shy of `70.9%`.
+
+### Stage 1.7 Files
+- `shd_stage17_bench.py`: Reproducible GPU-vectorized PyTorch Stage 1.7 benchmark script.
+- `results/shd_stage17_results.json`: Full 3-seed per-seed and aggregated metrics + diagnostics.
