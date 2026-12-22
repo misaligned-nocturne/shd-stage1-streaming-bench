@@ -109,3 +109,58 @@ python3 shd_stage15_bench.py --data-dir ./shd_data --seeds 1 2 3 --batch-streams
   1. **Top-layer predictor plasticity isolation (`TopoDGSN_L2 - TopFrozen_L2 >= +3.0 pp` at `S=35`)**: Only `+1.38 ± 1.74 pp` (`+1.18 pp` for `384`). Root cause: in high-rank 160d whitened space (`PR=28.3` vs Stage 1's `PR=5.0`), a global 1-pass linear delta predictor fails to cut Euclidean norm below threshold (`pred_adv` dropped from `45-58%` to `4.7%`, dilation `1.34x`).
   2. **Mid/Long Active-Speech Suffix (`P2 S=20..35`)**: `TopoDGSN_L2` (`62.1% / 57.1%`) ties/loses to `ESN` at `S=20` (`62.7%`) and still trails `LMU_Oracle40` (`72.5% / 63.5%`) because weak predictive suppression (`4.7%`) cannot lock out active speech `C`.
   3. **Silence Gap (`Gap-150ms >= 70.9%`)**: `TopoDGSN_L2` = `63.8%` (below same-run `HSCN_P2` `69.0%`). Root cause: when the unpredictable 8-bin `tail` arrives after silence, full-open surprise gating applies multiplicative rotation `R(v_tail)` right before final readout, rotating the `A||B` linear boundary across random tails.
+
+---
+
+## Stage 1.6 Closing-Gate Benchmark: EC-TopoDGSN (`D_tot = 384`)
+
+Tests **Event-Clocked Unitary Ring Transport + Block-Factorized NLMS / $R^2$ Surprise Gating (`EC-TopoDGSN`, `P1=160 [10x16] -> L1=112 [7x16] -> L2=112 [7x16]`, strict `D_tot = 384`, 100% identical hyperparameters across L1 & L2, zero hardcoded slow clocks)** on the **exact same verbatim SHD loader, Gate-0 confound-free probes (`Static=50.00%, Last=50.00%`), and 3 seeds (`1, 2, 3`)** as Stages 1 and 1.5.
+
+### Key Architectural Changes vs Stage 1.5
+1. **Surprise-Clocked Unitary Ring Transport `R_shift(gamma * omega0)`**: Replaces input-dependent Givens rotation `R(v_t)` with an exact `SO(d)` even-odd Givens ring shift driven solely by scalar surprise `gamma_t` and a single uniform scalar `omega0 = 0.90` (eliminating random directional scrambling from unseen suffixes `C_k` and `Gap` tails).
+2. **Block-Factorized Active NLMS + Variance-Explained ($R^2$) Surprise Gate**: Replaces batch-diluted global LMS with exact per-block active NLMS (`W_pa_loc [G_in, 16, 16]` + `W_ph [d_in, d_hid]`) aligned directly on `q_stay - pred_delta`, driving `rho = clamp(||q_stay - pred||^2 / ||q_stay||^2, 0, 1) = 1 - R^2`.
+
+### Reproduction (NVIDIA Tesla T4, 934.9s total)
+```bash
+python3 shd_stage16_bench.py --data-dir ./shd_data --seeds 1 2 3 --batch-streams 96 --out-json ./results/shd_stage16_results.json
+```
+
+### Stage 1.6 Main Results Table (3-Seed Mean ± Std, Verbatim Probes)
+
+| Model / Layer | P1 Final (%) | P1 Tail-50ms (%) | P2 Tail-50ms `[0/10/20/35/50]` (%) | P2 `T_1/2` (bins) | Gap `[50/150/250/400ms]` (%) | PR (P1) | SHD-20 Aux (%) |
+|---|---:|---:|---|---:|---|---:|---:|
+| EC_384_P1 (160d) | 59.99 ± 0.56 | 58.66 ± 0.74 | 69.6 / 57.1 / 53.1 / 50.5 / 49.8 | 7.8 | 55.5 / 60.1 / 58.4 / 53.6 | 3.5 | 33.30 |
+| EC_384_L1 (112d) | 80.86 ± 2.05 | 81.15 ± 2.56 | 68.6 / 64.9 / 62.3 / 59.0 / 55.4 | 30.5 | 63.2 / 60.8 / 58.8 / 56.6 | 22.5 | 31.67 |
+| **EC_384_L2 (112d, D_tot=384)** | **88.40 ± 1.64** | **88.52 ± 1.84** | 59.8 / 66.8 / 60.7 / 60.1 / **61.8** | **39.0** | 65.6 / 61.8 / 63.2 / **61.4** | **30.0** | 18.44 |
+| EC_384_TopFrz_L1 (112d) | 78.12 ± 0.68 | 79.37 ± 1.57 | 69.7 / 67.3 / 60.9 / 57.6 / 53.4 | 24.3 | 65.4 / 61.7 / 58.8 / 55.5 | 16.9 | **41.99** |
+| EC_384_TopFrz_L2 (112d) | 78.08 ± 1.31 | 80.10 ± 1.39 | 65.2 / 69.2 / **65.0** / 60.0 / 54.6 | **42.6** | 65.0 / 64.2 / 62.0 / 61.8 | 19.1 | **41.42** |
+| EC_384_AllFrz_L2 (112d) | 61.28 ± 1.09 | 61.32 ± 1.21 | 66.0 / 64.2 / 55.0 / 51.9 / 49.8 | 16.5 | 58.2 / 55.6 / 54.8 / 54.9 | 61.6 | 24.38 |
+| HSCN_P2 (same-run) | 62.87 ± 2.64 | 70.37 ± 2.36 | 71.4 / 69.6 / 59.9 / 53.1 / 51.0 | 19.5 | 64.9 / **69.0** / 60.8 / 60.6 | 2.7 | 38.65 |
+| ESN (`rho=0.96`, same-run) | 63.03 ± 2.06 | 62.22 ± 2.75 | 62.8 / 67.8 / 62.7 / 53.9 / 51.2 | 30.2 | 66.0 / 66.5 / 65.5 / 62.2 | 8.9 | 29.94 |
+| LMU_Oracle40 (same-run ref) | 64.40 ± 1.31 | 66.53 ± 1.48 | 67.1 / 63.7 / **72.5 / 63.5** / 50.8 | 31.1 | 64.8 / **69.7** / 64.4 / 56.9 | 19.7 | 23.72 |
+
+**Emergent Timescale Dilation (Zero Hardcoded Slow Clocks, 0 NaN/Inf):**
+- `EC_TopoDGSN_384`: `L1 tau_eff = 38.0 ± 0.2` (`g = 0.0753, pred_adv = 25.3%, R2 = 17.5%`) -> `L2 tau_eff = 328.8 ± 12.2` (`g = 0.0087, pred_adv = 96.6%, R2 = 51.8%`) => **`8.66 ± 0.28x`** emergent dilation.
+- `EC_TopoDGSN_384_TopFrz`: `L1 tau_eff = 24.1` -> `L2 tau_eff = 19.1` (`0.79x`, `pred_adv = 0.0%`).
+- `EC_TopoDGSN_384_AllFrz`: `L1 tau_eff = 12.2` -> `L2 tau_eff = 12.5` (`1.02x`, `pred_adv = 0.0%`).
+
+### Stage 1.6 Objective Verdict Against Pre-Locked Closing Gate: **FAIL (4 Breakthroughs Passed, 4 Hard Lines Failed)**
+
+- **PASSED**:
+  1. **High-Rank Predictor Recovery & Emergent Dilation**: `L2 pred_adv` jumped from Stage 1.5's `4.7%` to **`96.6%`** (`R2 = 51.8%`, `8.66x` emergent dilation vs `0.79x` frozen), completely breaking the Stage 1.5 high-rank predictor curse.
+  2. **Natural-Speech Order (`P1 >= 82%`)**: New series record **`88.52 ± 1.84%`** (`+8.42 ± 2.39 pp` over `TopFrz_L2`, `+18.15 pp` over `HSCN_P2`, `+21.99 pp` over `LMU_Oracle40`).
+  3. **Ultra-Long Suffix (`P2 S=50`)**: **`61.84 ± 0.89%`** — beats `TopFrz_L2` by **`+7.22 ± 1.49 pp`** (all 3 seeds), beats `LMU_Oracle40` (`50.78%`) by **`+11.07 ± 1.13 pp`**, and beats `HSCN_P2` (`50.96%`) by **`+10.88 pp`**.
+  4. **Participation Rank (`PR >= 15% d`)**: `30.0 ± 3.1 / 112` (**`26.8% d`**, `42.7` on SHD-20) — zero rank collapse.
+  5. *(Secondary finding)* Replacing `R(v_t)` with unitary ring transport `R_shift` lifted `TopFrz_L2` itself from Stage 1.5's `P2@20/35 = 61.0/54.6%, SHD20 = 38.3%` to **`65.0 / 60.0%`, `T_1/2 = 42.6`, `SHD20 = 41.4%`** (`TopFrz_L1 = 42.0%`, beating pure `HSCN_P2`).
+- **FAILED (Root Causes Diagnosed)**:
+  1. **Top plasticity at `P2 S=35` (`EC_384_L2 - TopFrz_L2 >= +3.0 pp`)**: **`+0.02 ± 2.80 pp`** (`60.07%` vs `60.04%`; seeds `+2.00 / -3.93 / +2.00`). While online plasticity strongly won at `P1 (+8.42 pp)` and `P2 S=50 (+7.22 pp)`, it stalled at `S=35`.
+  2. **Mid-to-long active suffix (`P2 S=20..35`)**: `EC_384_L2` (`60.73 ± 6.64%` at `S=20`, `60.07%` at `S=35`) loses to `ESN` at `S=20` (`-1.96 pp`), loses to its own `TopFrz_L2` (`65.02%`), and still trails `LMU_Oracle40` (`-11.76 pp` at `S=20`, `-3.42 pp` at `S=35`).
+  3. **Phoneme discrimination (`SHD-20 >= 38%`)**: `EC_384_L2` collapsed to **`18.44 ± 1.35%`** (`L1 = 31.67%`), whereas identical-frontend `TopFrz_L2` achieved **`41.42 ± 2.21%`**.
+  4. **Silence gap (`Gap-150ms >= 70.9%`)**: `EC_384_L2 = 61.76 ± 3.63%` (`TopFrz_L2 = 64.18%`), still below `70.9%` and same-run `HSCN_P2` (`69.00%`).
+- **Root-Cause Diagnosis**:
+  - **Root Cause A (Over-Closure / Under-Writing in `L2` — explains Failures 1, 2, and 3 simultaneously)**: Because `L1` already smoothed its output (`tau = 38`), `L2`'s exact block-NLMS predictor achieved `R2 = 51.8%` largely on `L1`'s slow autocorrelation, clamping `L2`'s mean gate down to `g = 0.0087` (`tau_eff = 328.8` bins = **3.29 s**, nearly **5x longer** than a 0.7 s SHD spoken digit and **13x longer** than a 25-bin `P2` chunk). Consequently `L2` severely under-wrote short/mid events (`P2@0` dropped to `59.8%` vs `L1 68.6%` and `TopFrz_L2 65.2%`; `SHD-20` halved from `41.4%` to `18.4%`) while only shining once everything else washed out (`P2@50 = 61.8%`).
+  - **Root Cause B (`Gap-150ms` phase jitter + capacity)**: Even without over-closure, `TopFrz_L2` (`tau = 19.1`) only reached `64.18%` on `Gap-150ms` vs `HSCN_P2`'s `69.00%`. During the random 8-bin post-gap `tail`, sample-dependent surprise integrals `sum(gamma_t * omega0)` still introduce per-sample ring-phase jitter across linear readout boundaries, whereas `HSCN_P2` uses higher-dimensional (`256d`) additive sparse pooling without post-silence phase shifts.
+
+### Stage 1.6 Files
+- `shd_stage16_bench.py`: Reproducible GPU-vectorized PyTorch Stage 1.6 benchmark script.
+- `results/shd_stage16_results.json`: Full 3-seed per-seed and aggregated metrics + diagnostics.
