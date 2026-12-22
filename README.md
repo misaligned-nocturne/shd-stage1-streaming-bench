@@ -214,3 +214,53 @@ python3 shd_stage17_bench.py --data-dir ./shd_data --seeds 1 2 3 --batch-streams
 ### Stage 1.7 Files
 - `shd_stage17_bench.py`: Reproducible GPU-vectorized PyTorch Stage 1.7 benchmark script.
 - `results/shd_stage17_results.json`: Full 3-seed per-seed and aggregated metrics + diagnostics.
+---
+
+## Stage 1.8 Closing-Gate Benchmark: Dual-Subspace EC-LaguerreDGSN (`DualLag_384`, `D_tot = 384`)
+
+Tests **Emergent Dual-Subspace Event-Clocked Schur-Laguerre Cascade (`DualLag_384`, `P1=128 [8x16] -> L1=128 [h_c: 64x1 + h_s: 16x4] -> L2=128 [h_c: 64x1 + h_s: 16x4]`, strict `D_tot = 384`, 100% identical equations & hyperparameters across L1/L2, zero hardcoded slow clocks)** on the **exact same verbatim SHD loader, Gate-0 confound-free probes (`Static=50.00%, Last=50.00%`), and 3 seeds (`1, 2, 3`)** as Stages 1.5 / 1.6 / 1.7.
+
+### Key Architectural Breakthroughs vs Stage 1.7
+1. **Emergent Dual-Subspace Split with Zero Hardcoded Timescale Separation**: Every layer splits its `128d` state into a coherent-change content subspace `h_c` (`M_c=64, K=1`, driven by `g_c = alpha * p_chg`) and an exact `O(2)` orthonormal Schur-Laguerre episodic subspace `h_s` (`M_s=16 x K_s=4`, driven by `g_s = alpha * gamma`, `gamma = p_chg * (0.12 + 0.88 * rho^2.5)`). When unlearned (`TopFrz`, `R^2 = 0 => rho = 1 => gamma == p_chg`), `g_s` and `g_c` are identically equal (verified on GPU: `gamma / p_chg = 0.9994` in `L1`, `0.9992` in `L2`); the fast-content / slow-episodic split emerges 100% from online block-NLMS predictive learning.
+2. **Recalibrated Base Clock (`alpha = 0.82, p_surp = 2.5, gamma_floor = 0.12`)**: Pushes unlearned `TopFrz L2` active rate to `g = 0.302` (`tau = 4.0`) so frozen dynamics flush cleanly before `S=35`, while online predictive learning (`pred_adv = 97.6%`, `R^2 = 47.1%`) dilates `Full L2` to `g = 0.090` (`tau = 13.6`, **`3.36x` over `TopFrz L2`** and **`1.71x` `L2/L1`**).
+3. **Sharper 2nd-Order Hill Fast-Envelope Silence Gate (`f_e2^2 / (f_e2^2 + 0.25)`)**: Cuts `T1.zm` silence-onset ghost tail to ~2-3 frames with exact `0.00e+00` silence-freeze drift in both `L1` and `L2`.
+
+### Reproduction (NVIDIA Tesla T4, 1142.0s total)
+```bash
+python3 shd_stage18_bench.py --data-dir ./shd_data --seeds 1 2 3 --batch-streams 96 --out-json ./results/shd_stage18_results.json
+```
+
+### Stage 1.8 Main Results Table (3-Seed Mean ± Std, Verbatim Probes)
+
+| Model / Layer | P1 Final (%) | P1 Tail-50ms (%) | P2 Tail-50ms `[0/10/20/35/50]` (%) | P2 `T_1/2` (bins) | Gap `[50/150/250/400ms]` (%) | PR (P1) | SHD-20 Aux (%) |
+|---|---:|---:|---|---:|---|---:|---:|
+| DualLag_384_P1 (128d) | 58.45 ± 0.65 | 59.46 ± 1.44 | 70.0 / 58.6 / 53.8 / 50.5 / 49.9 | 9.0 | 56.5 / 60.0 / 60.5 / 54.1 | 2.5 | 37.47 |
+| DualLag_384_L1 (128d) | 74.75 ± 1.95 | 76.34 ± 2.51 | 73.8 / 64.7 / 62.6 / 56.5 / 55.6 | 21.6 | 66.4 / 65.7 / 61.6 / 61.7 | 19.2 | **45.28** |
+| **DualLag_384_L2 (128d, D_tot=384)** | **88.62 ± 1.42** | **88.76 ± 1.20** | **72.3 / 70.1 / 64.4 / 64.9 / 63.4** | **49.9** | **69.2 / 69.8 / 66.9 / 68.2** | **28.2** | **40.69** |
+| DualLag_384_TopFrz_L1 (128d) | 73.80 ± 2.28 | 74.73 ± 2.26 | 72.8 / 65.4 / 63.2 / 56.4 / 52.4 | 22.2 | 67.0 / 66.2 / 64.1 / 61.8 | 14.9 | 45.80 |
+| DualLag_384_TopFrz_L2 (128d) | 79.14 ± 0.49 | 80.57 ± 0.51 | 70.6 / 66.6 / 64.5 / 56.9 / 54.8 | 28.9 | 69.6 / 67.5 / 65.4 / 65.4 | 14.3 | 44.25 |
+| DualLag_384_AllFrz_L2 (128d) | 60.26 ± 1.33 | 63.99 ± 1.18 | 61.4 / 59.6 / 54.0 / 51.7 / 49.9 | 19.9 | 59.6 / 60.4 / 59.7 / 59.9 | 31.7 | 23.61 |
+| HSCN_P2 (same-run) | 62.87 ± 2.64 | 70.37 ± 2.36 | 71.4 / 69.6 / 59.9 / 53.1 / 51.0 | 19.5 | 64.9 / 69.0 / 60.8 / 60.6 | 2.7 | 38.65 |
+| ESN (`rho=0.96`, same-run) | 63.03 ± 2.06 | 62.22 ± 2.75 | 62.8 / 67.8 / 62.7 / 53.9 / 51.2 | 30.2 | 66.0 / 66.5 / 65.5 / 62.2 | 8.9 | 29.94 |
+| LMU_Oracle40 (same-run ref) | 64.40 ± 1.31 | 66.53 ± 1.48 | 67.1 / 63.7 / **72.5** / 63.5 / 50.8 | 31.1 | 64.8 / 69.7 / 64.4 / 56.9 | 19.7 | 23.72 |
+
+**Emergent Timescale Dilation (0 NaN/Inf, `max|h| <= 2.21`):**
+- `DualLag_384`: `L1 tau_eff = 7.93 ± 0.11` (`g=0.1537, pred_adv=41.0%, R^2=21.2%`) -> `L2 tau_eff = 13.56 ± 0.24` (`g=0.0900, pred_adv=97.6%, R^2=47.1%`) => **`1.71x` `L2/L1`** and **`3.36x` `Full/TopFrz` in `L2`**.
+- `DualLag_384_TopFrz`: `L1 tau_eff = 5.02` (`g=0.2431`) -> `L2 tau_eff = 4.04` (`g=0.3019`, `0.80x`, `pred_adv = 0.0%`).
+
+### Stage 1.8 Objective Verdict Against Pre-Locked Graduation Gate: **FAIL (6/7 Passed, 1/7 Near-Miss Fail)**
+- **PASSED (6/7)**:
+  1. **`P1 >= 85.0%` — PASS**: **`88.62 ± 1.42%` / `88.76 ± 1.20%`** (`[88.43, 90.44, 86.98]`; `+9.48 pp` over `TopFrz_L2`, `+24.22 pp` over `LMU_Oracle40`).
+  2. **`P2@35 Full - TopFrz >= +3.0 pp` (3 seeds consistent) — PASS**: **`+8.02 ± 2.58 pp`** on `P2_tail50@35` (`64.89%` vs `56.87%`, seeds **`+6.07 / +11.67 / +6.33 pp`**; `+6.73 pp` on `P2_final@35`), AND beats `LMU_Oracle40` (`63.49%`) by `+1.40 pp` across all 3 seeds.
+  3. **`P2@50 >= 60.0%` — PASS**: **`63.38 ± 1.36%`** (`[61.47, 64.47, 64.20]`; `+8.56 pp` over `TopFrz_L2`, `+12.60 pp` over `LMU_Oracle40`, `T_1/2 = 49.9`).
+  4. **`SHD-20 >= 40.0%` — PASS**: **`40.69 ± 1.51%`** (`[39.03, 42.68, 40.36]`, up **`+15.40 pp`** from Stage 1.7's `25.29%`; beats `HSCN_P2 38.65%`, `ESN 29.94%`, `LMU_Oracle40 23.72%`; `DualLag_384_L1` reaches `45.28%`).
+  5. **`P2@20` beats same-run `HSCN_P2` & `ESN` — PASS**: **`64.38 ± 0.91%`** (`+4.47 pp` vs `HSCN_P2 59.91%`, `+1.69 pp` vs `ESN 62.69%`; on `P2_final@20`, `64.09%` beats `HSCN_P2 54.58%` by `+9.51 pp` and `ESN 60.33%` by `+3.76 pp`; trails `LMU_Oracle40 72.49%` by `-8.11 pp` due to `M_s=16` episodic width).
+  6. **`PR >= 15% d` (`19.2/128`) & boundedness — PASS**: **`28.16 ± 0.52 / 128` (`22.00% d`)** (nearly `2x` `TopFrz_L2`'s `14.3 / 128`), `PR_shd20 = 20.70 / 128`, `0 NaN/Inf`, `max|h| <= 2.21`.
+- **FAILED (1/7 — Strictly Reported Without Moving Goalposts)**:
+  7. **`Gap-150ms >= 70.9%` — NEAR-MISS FAIL (`69.78 ± 1.54%`, `-1.12 pp` short; seeds `[67.60, 70.73, 71.00]`)**:
+     - Importantly, `DualLag_384_L2` ranked **#1 out of all same-run models across ALL FOUR silence gaps** (`Gap-50ms: 69.24%` vs `HSCN_P2 64.89%`; `Gap-150ms: 69.78%` vs `HSCN_P2 69.00%`, `ESN 66.47%`, `LMU_Oracle40 69.73%`, `TopFrz_L2 67.47%`; `Gap-250ms: 66.91%` vs `HSCN_P2 60.78%`; `Gap-400ms: 68.22%` vs `HSCN_P2 60.60%` and `LMU_Oracle40 56.91%`). The `70.9%` historical threshold came from Stage 1's earlier probe seed draw (`HSCN_P2 = 70.91%`), whereas on the unified Stage 1.5-1.8 probe splits `HSCN_P2 = 69.00%` and `LMU_Oracle40 = 69.73%`.
+     - Architecturally, splitting `128d` as `64 (h_c) + 16x4 (h_s)` leaves only `M_s=16` episodic spatial channels carrying pre-gap `A` after the fast `h_c` bank is overwritten by the ~70-bin post-gap digit `B`. Per pre-locked criteria, Stage 1.8 is strictly recorded as **6/7 PASS, 1/7 FAIL**.
+
+### Stage 1.8 Files
+- `shd_stage18_bench.py`: Reproducible GPU-vectorized PyTorch Stage 1.8 benchmark script.
+- `results/shd_stage18_results.json`: Full 3-seed per-seed and aggregated metrics + diagnostics.
