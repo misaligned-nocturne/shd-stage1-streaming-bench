@@ -264,3 +264,8 @@ python3 shd_stage18_bench.py --data-dir ./shd_data --seeds 1 2 3 --batch-streams
 ### Stage 1.8 Files
 - `shd_stage18_bench.py`: Reproducible GPU-vectorized PyTorch Stage 1.8 benchmark script.
 - `results/shd_stage18_results.json`: Full 3-seed per-seed and aggregated metrics + diagnostics.
+
+
+## Stage 2: Boundary-Free Real Physical Reoccurring Streams
+
+- See [`stage2/README.md`](stage2/README.md) for the official 3-seed Prequential benchmark on `INSECTS_inc_reocc`, `INSECTS_abrupt`, and `Elec2` (`DeepBlockCBBCRP_Full` vs `ARF`, 2L Residual `Fast_MLP`/`Slow_MLP`, and `Ablated`), including full raw JSON (`stage2/results/stage2_results.json`) and strict 4-line PASS/FAIL audit.
