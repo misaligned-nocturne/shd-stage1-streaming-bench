@@ -1,0 +1,46 @@
+WARNING: compiler attribute 'settotalmass' is deprecated and will be removed in a future release: scale the masses and densities in the model, or call mj_setTotalmass and mj_setConst on the compiled model
+
+Measured Idle (a=0) baseline (ep return): {'A': -2499.94, 'B': -2001.01, 'C': -799.95, 'mean_ABC': -1766.97}
+Launching 12 runs (seg_len=50000, total=450000 steps/run, workers=2)...
+WARNING: compiler attribute 'settotalmass' is deprecated and will be removed in a future release: scale the masses and densities in the model, or call mj_setTotalmass and mj_setConst on the compiled model
+
+WARNING: compiler attribute 'settotalmass' is deprecated and will be removed in a future release: scale the masses and densities in the model, or call mj_setTotalmass and mj_setConst on the compiled model
+
+[Stream_AC_Fast   | s=1] overall=-1836.5 | steady(A/B/C)=-2186.7/-1911.9/-854.7 | rec15k(C1/C2/C3)=-1991.2/-2187.9/-2088.1 (sav=-146.9) | t=279.8s (  1609/s) maxW=31.82 nan=0 rec=0 sw=0
+WARNING: compiler attribute 'settotalmass' is deprecated and will be removed in a future release: scale the masses and densities in the model, or call mj_setTotalmass and mj_setConst on the compiled model
+
+[Stream_AC        | s=1] overall=-1667.0 | steady(A/B/C)=-2171.8/-1270.4/-823.5 | rec15k(C1/C2/C3)=-1924.1/-1939.8/-2042.1 (sav= -66.8) | t=281.4s (  1599/s) maxW=23.15 nan=0 rec=0 sw=0
+WARNING: compiler attribute 'settotalmass' is deprecated and will be removed in a future release: scale the masses and densities in the model, or call mj_setTotalmass and mj_setConst on the compiled model
+
+[LagBCRP_Ablated  | s=1] overall=-1753.8 | steady(A/B/C)=-2426.2/-1931.7/-808.0 | rec15k(C1/C2/C3)=-1570.0/-1554.8/-2067.2 (sav=-241.0) | t=303.8s (  1481/s) maxW=24.67 nan=0 rec=0 sw=0
+WARNING: compiler attribute 'settotalmass' is deprecated and will be removed in a future release: scale the masses and densities in the model, or call mj_setTotalmass and mj_setConst on the compiled model
+
+[LagBCRP_Full     | s=1] overall= -978.1 | steady(A/B/C)=-1516.5/-753.8/-231.3 | rec15k(C1/C2/C3)=-1690.8/ -927.1/-1088.6 (sav=+682.9) | t=362.4s (  1242/s) maxW=19.99 nan=0 rec=7 sw=1554
+WARNING: compiler attribute 'settotalmass' is deprecated and will be removed in a future release: scale the masses and densities in the model, or call mj_setTotalmass and mj_setConst on the compiled model
+
+[Stream_AC        | s=2] overall=-1818.4 | steady(A/B/C)=-2234.2/-1955.4/-859.9 | rec15k(C1/C2/C3)=-1989.1/-1995.3/-2042.8 (sav= -29.9) | t=266.1s (  1691/s) maxW=20.99 nan=0 rec=0 sw=0
+WARNING: compiler attribute 'settotalmass' is deprecated and will be removed in a future release: scale the masses and densities in the model, or call mj_setTotalmass and mj_setConst on the compiled model
+
+[Stream_AC_Fast   | s=2] overall=-1845.2 | steady(A/B/C)=-2504.7/-1765.8/-981.9 | rec15k(C1/C2/C3)=-1891.6/-1981.3/-2106.9 (sav=-152.5) | t=269.3s (  1671/s) maxW=19.10 nan=0 rec=0 sw=0
+WARNING: compiler attribute 'settotalmass' is deprecated and will be removed in a future release: scale the masses and densities in the model, or call mj_setTotalmass and mj_setConst on the compiled model
+
+[LagBCRP_Ablated  | s=2] overall=-1657.2 | steady(A/B/C)=-1856.7/-1675.9/-816.6 | rec15k(C1/C2/C3)=-1930.9/-2005.9/-1865.8 (sav=  -4.9) | t=303.0s (  1485/s) maxW=15.29 nan=0 rec=0 sw=0
+WARNING: compiler attribute 'settotalmass' is deprecated and will be removed in a future release: scale the masses and densities in the model, or call mj_setTotalmass and mj_setConst on the compiled model
+
+[LagBCRP_Full     | s=2] overall=-1138.7 | steady(A/B/C)=-1879.6/-999.3/-233.5 | rec15k(C1/C2/C3)=-1755.9/-1071.5/ -911.4 (sav=+764.4) | t=354.8s (  1268/s) maxW=17.91 nan=0 rec=5 sw=1292
+WARNING: compiler attribute 'settotalmass' is deprecated and will be removed in a future release: scale the masses and densities in the model, or call mj_setTotalmass and mj_setConst on the compiled model
+
+[Stream_AC        | s=3] overall=-1758.6 | steady(A/B/C)=-2030.4/-2065.4/-770.5 | rec15k(C1/C2/C3)=-1900.4/-1774.9/-2100.0 (sav= -37.0) | t=271.8s (  1656/s) maxW=21.59 nan=0 rec=0 sw=0
+WARNING: compiler attribute 'settotalmass' is deprecated and will be removed in a future release: scale the masses and densities in the model, or call mj_setTotalmass and mj_setConst on the compiled model
+
+[Stream_AC_Fast   | s=3] overall=-1493.6 | steady(A/B/C)=-1951.6/-1487.6/-593.1 | rec15k(C1/C2/C3)=-1880.0/-1612.5/-1678.7 (sav=+234.4) | t=268.5s (  1676/s) maxW=27.89 nan=0 rec=0 sw=0
+WARNING: compiler attribute 'settotalmass' is deprecated and will be removed in a future release: scale the masses and densities in the model, or call mj_setTotalmass and mj_setConst on the compiled model
+
+[LagBCRP_Ablated  | s=3] overall=-1592.7 | steady(A/B/C)=-1698.3/-2083.1/-534.7 | rec15k(C1/C2/C3)=-1941.4/-1960.0/-1814.7 (sav= +54.1) | t=293.3s (  1534/s) maxW=20.10 nan=0 rec=0 sw=0
+[LagBCRP_Full     | s=3] overall= -953.7 | steady(A/B/C)=-1578.3/-530.0/-357.3 | rec15k(C1/C2/C3)=-1839.3/-1006.2/ -533.6 (sav=+1069.4) | t=285.9s (  1574/s) maxW=18.72 nan=0 rec=5 sw=1250
+
+=== COMPLETED ALL 12 RUNS in 1823.64s -> /content/stage3_results.json ===
+  Stream_AC        | overall=-1748.0±62.3 | steady(A/B/C)=-2145.5/-1763.7/-818.0 | rec15k(C1/C2/C3)=-1937.9/-1903.3/-2061.6 (sav= -44.6) | maxW=23.15 nan=0 (1649/s)
+  Stream_AC_Fast   | overall=-1725.1±163.8 | steady(A/B/C)=-2214.4/-1721.7/-809.9 | rec15k(C1/C2/C3)=-1920.9/-1927.2/-1957.9 (sav= -21.6) | maxW=31.82 nan=0 (1652/s)
+  LagBCRP_Ablated  | overall=-1667.8±66.2 | steady(A/B/C)=-1993.7/-1896.9/-719.8 | rec15k(C1/C2/C3)=-1814.1/-1840.2/-1915.9 (sav= -64.0) | maxW=24.67 nan=0 (1500/s)
+  LagBCRP_Full     | overall=-1023.5±82.0 | steady(A/B/C)=-1658.2/-761.0/-274.0 | rec15k(C1/C2/C3)=-1762.0/-1001.6/ -844.5 (sav=+838.9) | maxW=19.99 nan=0 (1361/s)
