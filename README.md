@@ -269,3 +269,6 @@ python3 shd_stage18_bench.py --data-dir ./shd_data --seeds 1 2 3 --batch-streams
 ## Stage 2: Boundary-Free Real Physical Reoccurring Streams
 
 - See [`stage2/README.md`](stage2/README.md) for the official 3-seed Prequential benchmark on `INSECTS_inc_reocc`, `INSECTS_abrupt`, and `Elec2` (`DeepBlockCBBCRP_Full` vs `ARF`, 2L Residual `Fast_MLP`/`Slow_MLP`, and `Ablated`), including full raw JSON (`stage2/results/stage2_results.json`) and strict 4-line PASS/FAIL audit.
+
+## Stage 3: MuJoCo Continuous-Stream Multi-Terrain Revisit Control
+See [`stage3/README.md`](stage3/README.md) for the locked `HalfCheetah-v5` 450,000-step 3-regime revisit benchmark (`LagBCRP_Full` vs official `Stream-AC(λ)` & ablations; 4/4 hard lines PASS).
