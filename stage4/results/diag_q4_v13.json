@@ -1,0 +1,52 @@
+{
+  "Q2_seg0_snapshot": {
+    "seg0_mean_ret": 0.7235,
+    "seg0_steady200": 0.91,
+    "E_consolidated": true,
+    "N_E_pos": 858,
+    "mu_E_abs_mean": 0.4057,
+    "mu_E_abs_p95": 0.8785,
+    "mu_E_abs_max": 1.1377,
+    "sd_E_mean": 0.4713,
+    "op_n_mean_abs": 0.9348,
+    "op_n_std_mean": 1.3106,
+    "op_n_l2_mean": 3.3241,
+    "h_deep_mean_abs": 0.3419,
+    "h_deep_std_mean": 0.3916,
+    "h_deep_l2_mean": 1.9687,
+    "ratio_op_to_h_l2": 1.6885,
+    "elapsed_s": 46.39
+  },
+  "Q4_hmm_cm_audit": {
+    "seg0_real_policy": {
+      "tag": "seg0_real",
+      "n": 200,
+      "pos_frac": 0.955,
+      "cm64_r2": 0.1369,
+      "cm64_sign_acc": 0.94
+    },
+    "balanced_Rplus_cm64": {
+      "tag": "bal_R+",
+      "n": 221,
+      "pos_frac": 0.52,
+      "cm64_r2": 0.3415,
+      "cm64_sign_acc": 0.7748
+    },
+    "balanced_Rminus_cm64": {
+      "tag": "bal_R-",
+      "n": 222,
+      "pos_frac": 0.486,
+      "cm64_r2": 0.4342,
+      "cm64_sign_acc": 0.8378
+    },
+    "live_Wc0_on_bal_Rplus": {
+      "mse": 0.8853,
+      "sign_acc": 0.6742
+    },
+    "live_Wc0_on_bal_Rminus": {
+      "mse": 1.8574,
+      "sign_acc": 0.2793
+    }
+  },
+  "total_elapsed_s": 57.85
+}

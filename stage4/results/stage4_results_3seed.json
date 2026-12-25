@@ -1,0 +1,2656 @@
+{
+  "runs": [
+    {
+      "model": "Stream_AC",
+      "seed": 1,
+      "seg_trials": 1000,
+      "total_trials": 6000,
+      "total_steps": 276748,
+      "overall_mean_ret": -0.0859,
+      "steady200_Rplus": -0.08,
+      "steady200_Rminus": -0.1458,
+      "rec100_C1": -0.0625,
+      "rec100_C23": -0.075,
+      "savings": -0.0125,
+      "trials_to_050_seg0": 1000,
+      "W_E_seg1_drift": 0.243281,
+      "E_consolidated": false,
+      "consolidation_trial": -1,
+      "N_E_pos": 2530,
+      "n_active_contexts": 1,
+      "n_recruits": 0,
+      "n_recruits_c23": 0,
+      "n_switches": 0,
+      "seg0_c0_frac": 1.0,
+      "c23_rp_c0_frac": 1.0,
+      "c23_rm_crev_frac": 0.0,
+      "c23_rm_crev_id": 0,
+      "c0_recovery_seg24_mean": 1.0,
+      "replay_triggers_per_trial": 0.0,
+      "replay_total_admitted": 0,
+      "s_prop_hold_mean": 0.0,
+      "s_prop_reach_mean": 0.0,
+      "s_prop_at_replay_mean": 0.0,
+      "max_abs_weight": 0.5042,
+      "n_nan": 0,
+      "n_inf": 0,
+      "elapsed_s": 129.49,
+      "steps_per_sec": 2137.1,
+      "segments": [
+        {
+          "seg_idx": 0,
+          "rule": "R+",
+          "mean_ret": -0.19,
+          "rec100": -0.135,
+          "steady200": -0.1475,
+          "timeout_rate": 0.304,
+          "correct_rate": 0.329,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 1,
+          "rule": "R-",
+          "mean_ret": -0.054,
+          "rec100": 0.01,
+          "steady200": -0.035,
+          "timeout_rate": 0.104,
+          "correct_rate": 0.447,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 2,
+          "rule": "R+",
+          "mean_ret": 0.0,
+          "rec100": 0.0,
+          "steady200": 0.0,
+          "timeout_rate": 0.0,
+          "correct_rate": 0.5,
+          "c0_recovery_trial": 1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 3,
+          "rule": "R-",
+          "mean_ret": -0.0845,
+          "rec100": 0.0,
+          "steady200": -0.225,
+          "timeout_rate": 0.127,
+          "correct_rate": 0.426,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 4,
+          "rule": "R+",
+          "mean_ret": -0.087,
+          "rec100": -0.215,
+          "steady200": -0.0925,
+          "timeout_rate": 0.122,
+          "correct_rate": 0.426,
+          "c0_recovery_trial": 1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 5,
+          "rule": "R-",
+          "mean_ret": -0.1,
+          "rec100": -0.085,
+          "steady200": -0.1775,
+          "timeout_rate": 0.192,
+          "correct_rate": 0.402,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        }
+      ]
+    },
+    {
+      "model": "Stream_AC_DeepMem",
+      "seed": 1,
+      "seg_trials": 1000,
+      "total_trials": 6000,
+      "total_steps": 250052,
+      "overall_mean_ret": 0.0732,
+      "steady200_Rplus": 0.2575,
+      "steady200_Rminus": -0.0033,
+      "rec100_C1": -0.3675,
+      "rec100_C23": 0.0,
+      "savings": 0.3675,
+      "trials_to_050_seg0": 169,
+      "W_E_seg1_drift": 0.170204,
+      "E_consolidated": true,
+      "consolidation_trial": 225,
+      "N_E_pos": 3165,
+      "n_active_contexts": 1,
+      "n_recruits": 0,
+      "n_recruits_c23": 0,
+      "n_switches": 0,
+      "seg0_c0_frac": 1.0,
+      "c23_rp_c0_frac": 1.0,
+      "c23_rm_crev_frac": 0.0,
+      "c23_rm_crev_id": 0,
+      "c0_recovery_seg24_mean": 1.0,
+      "replay_triggers_per_trial": 0.0,
+      "replay_total_admitted": 0,
+      "s_prop_hold_mean": 0.7221,
+      "s_prop_reach_mean": 6.9416,
+      "s_prop_at_replay_mean": 0.0,
+      "max_abs_weight": 0.2065,
+      "n_nan": 0,
+      "n_inf": 0,
+      "elapsed_s": 357.72,
+      "steps_per_sec": 699.0,
+      "segments": [
+        {
+          "seg_idx": 0,
+          "rule": "R+",
+          "mean_ret": 0.7275,
+          "rec100": 0.045,
+          "steady200": 0.88,
+          "timeout_rate": 0.015,
+          "correct_rate": 0.86,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 1,
+          "rule": "R-",
+          "mean_ret": -0.2425,
+          "rec100": -0.78,
+          "steady200": -0.01,
+          "timeout_rate": 0.087,
+          "correct_rate": 0.357,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 2,
+          "rule": "R+",
+          "mean_ret": 0.0,
+          "rec100": 0.0,
+          "steady200": 0.0,
+          "timeout_rate": 0.0,
+          "correct_rate": 0.5,
+          "c0_recovery_trial": 1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 3,
+          "rule": "R-",
+          "mean_ret": -0.0015,
+          "rec100": 0.0,
+          "steady200": 0.0,
+          "timeout_rate": 0.017,
+          "correct_rate": 0.495,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 4,
+          "rule": "R+",
+          "mean_ret": -0.0425,
+          "rec100": 0.0,
+          "steady200": -0.1075,
+          "timeout_rate": 0.099,
+          "correct_rate": 0.454,
+          "c0_recovery_trial": 1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 5,
+          "rule": "R-",
+          "mean_ret": -0.0015,
+          "rec100": 0.0,
+          "steady200": 0.0,
+          "timeout_rate": 0.001,
+          "correct_rate": 0.499,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        }
+      ]
+    },
+    {
+      "model": "UEB_NoReplay",
+      "seed": 1,
+      "seg_trials": 1000,
+      "total_trials": 6000,
+      "total_steps": 249881,
+      "overall_mean_ret": 0.4489,
+      "steady200_Rplus": 0.5267,
+      "steady200_Rminus": 0.5,
+      "rec100_C1": -0.225,
+      "rec100_C23": 0.4,
+      "savings": 0.625,
+      "trials_to_050_seg0": 169,
+      "W_E_seg1_drift": 0.003031,
+      "E_consolidated": true,
+      "consolidation_trial": 225,
+      "N_E_pos": 2332,
+      "n_active_contexts": 2,
+      "n_recruits": 1,
+      "n_recruits_c23": 0,
+      "n_switches": 19,
+      "seg0_c0_frac": 1.0,
+      "c23_rp_c0_frac": 0.989,
+      "c23_rm_crev_frac": 0.917,
+      "c23_rm_crev_id": 1,
+      "c0_recovery_seg24_mean": 12.0,
+      "replay_triggers_per_trial": 0.0,
+      "replay_total_admitted": 0,
+      "s_prop_hold_mean": 0.3885,
+      "s_prop_reach_mean": 9.8369,
+      "s_prop_at_replay_mean": 0.0,
+      "max_abs_weight": 0.2044,
+      "n_nan": 0,
+      "n_inf": 0,
+      "elapsed_s": 360.02,
+      "steps_per_sec": 694.1,
+      "segments": [
+        {
+          "seg_idx": 0,
+          "rule": "R+",
+          "mean_ret": 0.7235,
+          "rec100": 0.045,
+          "steady200": 0.91,
+          "timeout_rate": 0.015,
+          "correct_rate": 0.858,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000,
+            0
+          ]
+        },
+        {
+          "seg_idx": 1,
+          "rule": "R-",
+          "mean_ret": 0.1965,
+          "rec100": -0.495,
+          "steady200": 0.39,
+          "timeout_rate": 0.069,
+          "correct_rate": 0.581,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            24,
+            976
+          ]
+        },
+        {
+          "seg_idx": 2,
+          "rule": "R+",
+          "mean_ret": 0.458,
+          "rec100": 0.46,
+          "steady200": 0.29,
+          "timeout_rate": 0.0,
+          "correct_rate": 0.729,
+          "c0_recovery_trial": 8,
+          "ctx_counts": [
+            993,
+            7
+          ]
+        },
+        {
+          "seg_idx": 3,
+          "rule": "R-",
+          "mean_ret": 0.5135,
+          "rec100": 0.24,
+          "steady200": 0.54,
+          "timeout_rate": 0.003,
+          "correct_rate": 0.756,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            27,
+            973
+          ]
+        },
+        {
+          "seg_idx": 4,
+          "rule": "R+",
+          "mean_ret": 0.364,
+          "rec100": 0.36,
+          "steady200": 0.38,
+          "timeout_rate": 0.0,
+          "correct_rate": 0.682,
+          "c0_recovery_trial": 16,
+          "ctx_counts": [
+            985,
+            15
+          ]
+        },
+        {
+          "seg_idx": 5,
+          "rule": "R-",
+          "mean_ret": 0.438,
+          "rec100": 0.54,
+          "steady200": 0.57,
+          "timeout_rate": 0.0,
+          "correct_rate": 0.719,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            139,
+            861
+          ]
+        }
+      ]
+    },
+    {
+      "model": "UEB_NoInhib",
+      "seed": 1,
+      "seg_trials": 1000,
+      "total_trials": 6000,
+      "total_steps": 264253,
+      "overall_mean_ret": 0.1368,
+      "steady200_Rplus": 0.4008,
+      "steady200_Rminus": 0.2517,
+      "rec100_C1": -0.2625,
+      "rec100_C23": -0.2163,
+      "savings": 0.0462,
+      "trials_to_050_seg0": 137,
+      "W_E_seg1_drift": 0.231349,
+      "E_consolidated": true,
+      "consolidation_trial": 219,
+      "N_E_pos": 3352,
+      "n_active_contexts": 1,
+      "n_recruits": 0,
+      "n_recruits_c23": 0,
+      "n_switches": 0,
+      "seg0_c0_frac": 1.0,
+      "c23_rp_c0_frac": 1.0,
+      "c23_rm_crev_frac": 0.0,
+      "c23_rm_crev_id": 0,
+      "c0_recovery_seg24_mean": 1.0,
+      "replay_triggers_per_trial": 1.864,
+      "replay_total_admitted": 1235,
+      "s_prop_hold_mean": 0.5165,
+      "s_prop_reach_mean": 10.5717,
+      "s_prop_at_replay_mean": 0.2102,
+      "max_abs_weight": 0.5134,
+      "n_nan": 0,
+      "n_inf": 0,
+      "elapsed_s": 363.19,
+      "steps_per_sec": 727.6,
+      "segments": [
+        {
+          "seg_idx": 0,
+          "rule": "R+",
+          "mean_ret": 0.6665,
+          "rec100": 0.1,
+          "steady200": 0.6675,
+          "timeout_rate": 0.025,
+          "correct_rate": 0.827,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 1,
+          "rule": "R-",
+          "mean_ret": -0.097,
+          "rec100": -0.625,
+          "steady200": 0.0825,
+          "timeout_rate": 0.062,
+          "correct_rate": 0.436,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 2,
+          "rule": "R+",
+          "mean_ret": 0.172,
+          "rec100": 0.005,
+          "steady200": 0.4125,
+          "timeout_rate": 0.024,
+          "correct_rate": 0.58,
+          "c0_recovery_trial": 1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 3,
+          "rule": "R-",
+          "mean_ret": -0.035,
+          "rec100": -0.435,
+          "steady200": 0.17,
+          "timeout_rate": 0.058,
+          "correct_rate": 0.468,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 4,
+          "rule": "R+",
+          "mean_ret": -0.0135,
+          "rec100": -0.265,
+          "steady200": 0.1225,
+          "timeout_rate": 0.041,
+          "correct_rate": 0.483,
+          "c0_recovery_trial": 1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 5,
+          "rule": "R-",
+          "mean_ret": 0.128,
+          "rec100": -0.17,
+          "steady200": 0.5025,
+          "timeout_rate": 0.024,
+          "correct_rate": 0.558,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        }
+      ]
+    },
+    {
+      "model": "UEB_NoDeepMem",
+      "seed": 1,
+      "seg_trials": 1000,
+      "total_trials": 6000,
+      "total_steps": 246758,
+      "overall_mean_ret": -0.0078,
+      "steady200_Rplus": -0.0017,
+      "steady200_Rminus": -0.0042,
+      "rec100_C1": -0.035,
+      "rec100_C23": -0.0175,
+      "savings": 0.0175,
+      "trials_to_050_seg0": 1000,
+      "W_E_seg1_drift": 0.270993,
+      "E_consolidated": false,
+      "consolidation_trial": -1,
+      "N_E_pos": 2958,
+      "n_active_contexts": 1,
+      "n_recruits": 0,
+      "n_recruits_c23": 0,
+      "n_switches": 0,
+      "seg0_c0_frac": 1.0,
+      "c23_rp_c0_frac": 1.0,
+      "c23_rm_crev_frac": 0.0,
+      "c23_rm_crev_id": 0,
+      "c0_recovery_seg24_mean": 1.0,
+      "replay_triggers_per_trial": 1.795,
+      "replay_total_admitted": 2240,
+      "s_prop_hold_mean": 0.8324,
+      "s_prop_reach_mean": 4.109,
+      "s_prop_at_replay_mean": 0.2491,
+      "max_abs_weight": 1.1122,
+      "n_nan": 0,
+      "n_inf": 0,
+      "elapsed_s": 202.11,
+      "steps_per_sec": 1220.9,
+      "segments": [
+        {
+          "seg_idx": 0,
+          "rule": "R+",
+          "mean_ret": -0.015,
+          "rec100": -0.05,
+          "steady200": 0.0,
+          "timeout_rate": 0.026,
+          "correct_rate": 0.486,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 1,
+          "rule": "R-",
+          "mean_ret": -0.0015,
+          "rec100": -0.02,
+          "steady200": 0.0,
+          "timeout_rate": 0.005,
+          "correct_rate": 0.498,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 2,
+          "rule": "R+",
+          "mean_ret": -0.0095,
+          "rec100": 0.0,
+          "steady200": -0.015,
+          "timeout_rate": 0.013,
+          "correct_rate": 0.492,
+          "c0_recovery_trial": 1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 3,
+          "rule": "R-",
+          "mean_ret": -0.0025,
+          "rec100": 0.0,
+          "steady200": -0.01,
+          "timeout_rate": 0.007,
+          "correct_rate": 0.497,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 4,
+          "rule": "R+",
+          "mean_ret": 0.003,
+          "rec100": 0.02,
+          "steady200": 0.01,
+          "timeout_rate": 0.01,
+          "correct_rate": 0.499,
+          "c0_recovery_trial": 1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 5,
+          "rule": "R-",
+          "mean_ret": -0.0215,
+          "rec100": -0.09,
+          "steady200": -0.0025,
+          "timeout_rate": 0.013,
+          "correct_rate": 0.486,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        }
+      ]
+    },
+    {
+      "model": "UEB_Full",
+      "seed": 1,
+      "seg_trials": 1000,
+      "total_trials": 6000,
+      "total_steps": 246045,
+      "overall_mean_ret": 0.4456,
+      "steady200_Rplus": 0.5233,
+      "steady200_Rminus": 0.565,
+      "rec100_C1": -0.085,
+      "rec100_C23": 0.315,
+      "savings": 0.4,
+      "trials_to_050_seg0": 137,
+      "W_E_seg1_drift": 0.002709,
+      "E_consolidated": true,
+      "consolidation_trial": 219,
+      "N_E_pos": 2295,
+      "n_active_contexts": 2,
+      "n_recruits": 1,
+      "n_recruits_c23": 0,
+      "n_switches": 11,
+      "seg0_c0_frac": 1.0,
+      "c23_rp_c0_frac": 0.9865,
+      "c23_rm_crev_frac": 0.9555,
+      "c23_rm_crev_id": 1,
+      "c0_recovery_seg24_mean": 14.5,
+      "replay_triggers_per_trial": 0.957,
+      "replay_total_admitted": 605,
+      "s_prop_hold_mean": 0.566,
+      "s_prop_reach_mean": 10.1795,
+      "s_prop_at_replay_mean": 0.2264,
+      "max_abs_weight": 0.3006,
+      "n_nan": 0,
+      "n_inf": 0,
+      "elapsed_s": 346.35,
+      "steps_per_sec": 710.4,
+      "segments": [
+        {
+          "seg_idx": 0,
+          "rule": "R+",
+          "mean_ret": 0.7235,
+          "rec100": 0.1,
+          "steady200": 0.82,
+          "timeout_rate": 0.019,
+          "correct_rate": 0.857,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000,
+            0
+          ]
+        },
+        {
+          "seg_idx": 1,
+          "rule": "R-",
+          "mean_ret": 0.3985,
+          "rec100": -0.27,
+          "steady200": 0.7,
+          "timeout_rate": 0.017,
+          "correct_rate": 0.695,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            15,
+            985
+          ]
+        },
+        {
+          "seg_idx": 2,
+          "rule": "R+",
+          "mean_ret": 0.58,
+          "rec100": 0.62,
+          "steady200": 0.53,
+          "timeout_rate": 0.0,
+          "correct_rate": 0.79,
+          "c0_recovery_trial": 9,
+          "ctx_counts": [
+            992,
+            8
+          ]
+        },
+        {
+          "seg_idx": 3,
+          "rule": "R-",
+          "mean_ret": 0.4285,
+          "rec100": 0.42,
+          "steady200": 0.4825,
+          "timeout_rate": 0.001,
+          "correct_rate": 0.714,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            7,
+            993
+          ]
+        },
+        {
+          "seg_idx": 4,
+          "rule": "R+",
+          "mean_ret": 0.222,
+          "rec100": 0.12,
+          "steady200": 0.22,
+          "timeout_rate": 0.0,
+          "correct_rate": 0.611,
+          "c0_recovery_trial": 20,
+          "ctx_counts": [
+            981,
+            19
+          ]
+        },
+        {
+          "seg_idx": 5,
+          "rule": "R-",
+          "mean_ret": 0.321,
+          "rec100": 0.1,
+          "steady200": 0.5125,
+          "timeout_rate": 0.002,
+          "correct_rate": 0.66,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            82,
+            918
+          ]
+        }
+      ]
+    },
+    {
+      "model": "Stream_AC",
+      "seed": 2,
+      "seg_trials": 1000,
+      "total_trials": 6000,
+      "total_steps": 257096,
+      "overall_mean_ret": -0.0227,
+      "steady200_Rplus": -0.0125,
+      "steady200_Rminus": -0.0125,
+      "rec100_C1": -0.0275,
+      "rec100_C23": -0.0375,
+      "savings": -0.01,
+      "trials_to_050_seg0": 1000,
+      "W_E_seg1_drift": 0.157194,
+      "E_consolidated": false,
+      "consolidation_trial": -1,
+      "N_E_pos": 2876,
+      "n_active_contexts": 1,
+      "n_recruits": 0,
+      "n_recruits_c23": 0,
+      "n_switches": 0,
+      "seg0_c0_frac": 1.0,
+      "c23_rp_c0_frac": 1.0,
+      "c23_rm_crev_frac": 0.0,
+      "c23_rm_crev_id": 0,
+      "c0_recovery_seg24_mean": 1.0,
+      "replay_triggers_per_trial": 0.0,
+      "replay_total_admitted": 0,
+      "s_prop_hold_mean": 0.0,
+      "s_prop_reach_mean": 0.0,
+      "s_prop_at_replay_mean": 0.0,
+      "max_abs_weight": 0.6465,
+      "n_nan": 0,
+      "n_inf": 0,
+      "elapsed_s": 99.71,
+      "steps_per_sec": 2578.5,
+      "segments": [
+        {
+          "seg_idx": 0,
+          "rule": "R+",
+          "mean_ret": -0.0395,
+          "rec100": -0.055,
+          "steady200": 0.0,
+          "timeout_rate": 0.049,
+          "correct_rate": 0.468,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 1,
+          "rule": "R-",
+          "mean_ret": -0.0295,
+          "rec100": 0.0,
+          "steady200": -0.0625,
+          "timeout_rate": 0.069,
+          "correct_rate": 0.468,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 2,
+          "rule": "R+",
+          "mean_ret": -0.0235,
+          "rec100": -0.01,
+          "steady200": -0.0325,
+          "timeout_rate": 0.053,
+          "correct_rate": 0.475,
+          "c0_recovery_trial": 1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 3,
+          "rule": "R-",
+          "mean_ret": -0.0035,
+          "rec100": 0.005,
+          "steady200": 0.015,
+          "timeout_rate": 0.009,
+          "correct_rate": 0.496,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 4,
+          "rule": "R+",
+          "mean_ret": -0.023,
+          "rec100": -0.065,
+          "steady200": -0.005,
+          "timeout_rate": 0.03,
+          "correct_rate": 0.481,
+          "c0_recovery_trial": 1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 5,
+          "rule": "R-",
+          "mean_ret": -0.0175,
+          "rec100": -0.08,
+          "steady200": 0.01,
+          "timeout_rate": 0.013,
+          "correct_rate": 0.488,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        }
+      ]
+    },
+    {
+      "model": "Stream_AC_DeepMem",
+      "seed": 2,
+      "seg_trials": 1000,
+      "total_trials": 6000,
+      "total_steps": 254537,
+      "overall_mean_ret": 0.1477,
+      "steady200_Rplus": 0.5175,
+      "steady200_Rminus": 0.0033,
+      "rec100_C1": -0.5275,
+      "rec100_C23": -0.1925,
+      "savings": 0.335,
+      "trials_to_050_seg0": 179,
+      "W_E_seg1_drift": 0.173869,
+      "E_consolidated": true,
+      "consolidation_trial": 246,
+      "N_E_pos": 3355,
+      "n_active_contexts": 1,
+      "n_recruits": 0,
+      "n_recruits_c23": 0,
+      "n_switches": 0,
+      "seg0_c0_frac": 1.0,
+      "c23_rp_c0_frac": 1.0,
+      "c23_rm_crev_frac": 0.0,
+      "c23_rm_crev_id": 0,
+      "c0_recovery_seg24_mean": 1.0,
+      "replay_triggers_per_trial": 0.0,
+      "replay_total_admitted": 0,
+      "s_prop_hold_mean": 0.7642,
+      "s_prop_reach_mean": 6.0741,
+      "s_prop_at_replay_mean": 0.0,
+      "max_abs_weight": 0.2615,
+      "n_nan": 0,
+      "n_inf": 0,
+      "elapsed_s": 345.63,
+      "steps_per_sec": 736.4,
+      "segments": [
+        {
+          "seg_idx": 0,
+          "rule": "R+",
+          "mean_ret": 0.7635,
+          "rec100": -0.095,
+          "steady200": 0.96,
+          "timeout_rate": 0.035,
+          "correct_rate": 0.873,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 1,
+          "rule": "R-",
+          "mean_ret": -0.2115,
+          "rec100": -0.96,
+          "steady200": 0.01,
+          "timeout_rate": 0.025,
+          "correct_rate": 0.388,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 2,
+          "rule": "R+",
+          "mean_ret": 0.447,
+          "rec100": -0.27,
+          "steady200": 0.56,
+          "timeout_rate": 0.05,
+          "correct_rate": 0.711,
+          "c0_recovery_trial": 1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 3,
+          "rule": "R-",
+          "mean_ret": -0.09,
+          "rec100": -0.5,
+          "steady200": 0.0,
+          "timeout_rate": 0.0,
+          "correct_rate": 0.455,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 4,
+          "rule": "R+",
+          "mean_ret": -0.0225,
+          "rec100": 0.0,
+          "steady200": 0.0325,
+          "timeout_rate": 0.243,
+          "correct_rate": 0.428,
+          "c0_recovery_trial": 1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 5,
+          "rule": "R-",
+          "mean_ret": 0.0,
+          "rec100": 0.0,
+          "steady200": 0.0,
+          "timeout_rate": 0.0,
+          "correct_rate": 0.5,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        }
+      ]
+    },
+    {
+      "model": "UEB_NoReplay",
+      "seed": 2,
+      "seg_trials": 1000,
+      "total_trials": 6000,
+      "total_steps": 249489,
+      "overall_mean_ret": 0.2386,
+      "steady200_Rplus": 0.38,
+      "steady200_Rminus": 0.2125,
+      "rec100_C1": -0.11,
+      "rec100_C23": -0.0975,
+      "savings": 0.0125,
+      "trials_to_050_seg0": 179,
+      "W_E_seg1_drift": 0.006974,
+      "E_consolidated": true,
+      "consolidation_trial": 246,
+      "N_E_pos": 1921,
+      "n_active_contexts": 2,
+      "n_recruits": 1,
+      "n_recruits_c23": 0,
+      "n_switches": 47,
+      "seg0_c0_frac": 1.0,
+      "c23_rp_c0_frac": 0.7975,
+      "c23_rm_crev_frac": 0.8255,
+      "c23_rm_crev_id": 1,
+      "c0_recovery_seg24_mean": 88.5,
+      "replay_triggers_per_trial": 0.0,
+      "replay_total_admitted": 0,
+      "s_prop_hold_mean": 0.4652,
+      "s_prop_reach_mean": 11.3724,
+      "s_prop_at_replay_mean": 0.0,
+      "max_abs_weight": 0.2274,
+      "n_nan": 0,
+      "n_inf": 0,
+      "elapsed_s": 341.38,
+      "steps_per_sec": 730.8,
+      "segments": [
+        {
+          "seg_idx": 0,
+          "rule": "R+",
+          "mean_ret": 0.7455,
+          "rec100": -0.095,
+          "steady200": 0.94,
+          "timeout_rate": 0.035,
+          "correct_rate": 0.864,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000,
+            0
+          ]
+        },
+        {
+          "seg_idx": 1,
+          "rule": "R-",
+          "mean_ret": 0.3335,
+          "rec100": -0.125,
+          "steady200": 0.28,
+          "timeout_rate": 0.003,
+          "correct_rate": 0.666,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            24,
+            976
+          ]
+        },
+        {
+          "seg_idx": 2,
+          "rule": "R+",
+          "mean_ret": 0.0365,
+          "rec100": -0.155,
+          "steady200": 0.07,
+          "timeout_rate": 0.001,
+          "correct_rate": 0.518,
+          "c0_recovery_trial": 43,
+          "ctx_counts": [
+            873,
+            127
+          ]
+        },
+        {
+          "seg_idx": 3,
+          "rule": "R-",
+          "mean_ret": 0.246,
+          "rec100": -0.06,
+          "steady200": 0.27,
+          "timeout_rate": 0.0,
+          "correct_rate": 0.623,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            273,
+            727
+          ]
+        },
+        {
+          "seg_idx": 4,
+          "rule": "R+",
+          "mean_ret": 0.0475,
+          "rec100": -0.275,
+          "steady200": 0.13,
+          "timeout_rate": 0.003,
+          "correct_rate": 0.523,
+          "c0_recovery_trial": 134,
+          "ctx_counts": [
+            722,
+            278
+          ]
+        },
+        {
+          "seg_idx": 5,
+          "rule": "R-",
+          "mean_ret": 0.0225,
+          "rec100": 0.1,
+          "steady200": 0.0875,
+          "timeout_rate": 0.013,
+          "correct_rate": 0.508,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            76,
+            924
+          ]
+        }
+      ]
+    },
+    {
+      "model": "UEB_NoInhib",
+      "seed": 2,
+      "seg_trials": 1000,
+      "total_trials": 6000,
+      "total_steps": 255917,
+      "overall_mean_ret": 0.1624,
+      "steady200_Rplus": 0.4058,
+      "steady200_Rminus": 0.2958,
+      "rec100_C1": -0.215,
+      "rec100_C23": -0.3438,
+      "savings": -0.1288,
+      "trials_to_050_seg0": 167,
+      "W_E_seg1_drift": 0.260395,
+      "E_consolidated": true,
+      "consolidation_trial": 236,
+      "N_E_pos": 3446,
+      "n_active_contexts": 1,
+      "n_recruits": 0,
+      "n_recruits_c23": 0,
+      "n_switches": 0,
+      "seg0_c0_frac": 1.0,
+      "c23_rp_c0_frac": 1.0,
+      "c23_rm_crev_frac": 0.0,
+      "c23_rm_crev_id": 0,
+      "c0_recovery_seg24_mean": 1.0,
+      "replay_triggers_per_trial": 1.702,
+      "replay_total_admitted": 1173,
+      "s_prop_hold_mean": 0.6534,
+      "s_prop_reach_mean": 8.2694,
+      "s_prop_at_replay_mean": 0.2316,
+      "max_abs_weight": 0.3087,
+      "n_nan": 0,
+      "n_inf": 0,
+      "elapsed_s": 351.46,
+      "steps_per_sec": 728.2,
+      "segments": [
+        {
+          "seg_idx": 0,
+          "rule": "R+",
+          "mean_ret": 0.6805,
+          "rec100": 0.21,
+          "steady200": 0.88,
+          "timeout_rate": 0.025,
+          "correct_rate": 0.834,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 1,
+          "rule": "R-",
+          "mean_ret": 0.1855,
+          "rec100": -0.64,
+          "steady200": 0.615,
+          "timeout_rate": 0.019,
+          "correct_rate": 0.588,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 2,
+          "rule": "R+",
+          "mean_ret": -0.084,
+          "rec100": -0.54,
+          "steady200": 0.0025,
+          "timeout_rate": 0.032,
+          "correct_rate": 0.45,
+          "c0_recovery_trial": 1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 3,
+          "rule": "R-",
+          "mean_ret": 0.162,
+          "rec100": -0.16,
+          "steady200": 0.2425,
+          "timeout_rate": 0.024,
+          "correct_rate": 0.575,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 4,
+          "rule": "R+",
+          "mean_ret": 0.0925,
+          "rec100": -0.335,
+          "steady200": 0.335,
+          "timeout_rate": 0.045,
+          "correct_rate": 0.535,
+          "c0_recovery_trial": 1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 5,
+          "rule": "R-",
+          "mean_ret": -0.062,
+          "rec100": -0.34,
+          "steady200": 0.03,
+          "timeout_rate": 0.02,
+          "correct_rate": 0.464,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        }
+      ]
+    },
+    {
+      "model": "UEB_NoDeepMem",
+      "seed": 2,
+      "seg_trials": 1000,
+      "total_trials": 6000,
+      "total_steps": 249673,
+      "overall_mean_ret": -0.008,
+      "steady200_Rplus": 0.0083,
+      "steady200_Rminus": -0.005,
+      "rec100_C1": -0.125,
+      "rec100_C23": 0.0087,
+      "savings": 0.1338,
+      "trials_to_050_seg0": 1000,
+      "W_E_seg1_drift": 0.554103,
+      "E_consolidated": false,
+      "consolidation_trial": -1,
+      "N_E_pos": 2944,
+      "n_active_contexts": 1,
+      "n_recruits": 0,
+      "n_recruits_c23": 0,
+      "n_switches": 0,
+      "seg0_c0_frac": 1.0,
+      "c23_rp_c0_frac": 1.0,
+      "c23_rm_crev_frac": 0.0,
+      "c23_rm_crev_id": 0,
+      "c0_recovery_seg24_mean": 1.0,
+      "replay_triggers_per_trial": 1.805,
+      "replay_total_admitted": 2465,
+      "s_prop_hold_mean": 0.8047,
+      "s_prop_reach_mean": 4.8446,
+      "s_prop_at_replay_mean": 0.2506,
+      "max_abs_weight": 3.1223,
+      "n_nan": 0,
+      "n_inf": 0,
+      "elapsed_s": 206.39,
+      "steps_per_sec": 1209.7,
+      "segments": [
+        {
+          "seg_idx": 0,
+          "rule": "R+",
+          "mean_ret": -0.043,
+          "rec100": -0.27,
+          "steady200": -0.0075,
+          "timeout_rate": 0.058,
+          "correct_rate": 0.464,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 1,
+          "rule": "R-",
+          "mean_ret": -0.0115,
+          "rec100": 0.02,
+          "steady200": 0.0,
+          "timeout_rate": 0.017,
+          "correct_rate": 0.49,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 2,
+          "rule": "R+",
+          "mean_ret": 0.0035,
+          "rec100": 0.02,
+          "steady200": 0.0175,
+          "timeout_rate": 0.019,
+          "correct_rate": 0.497,
+          "c0_recovery_trial": 1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 3,
+          "rule": "R-",
+          "mean_ret": -0.012,
+          "rec100": -0.015,
+          "steady200": -0.02,
+          "timeout_rate": 0.016,
+          "correct_rate": 0.49,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 4,
+          "rule": "R+",
+          "mean_ret": 0.0155,
+          "rec100": 0.04,
+          "steady200": 0.015,
+          "timeout_rate": 0.007,
+          "correct_rate": 0.506,
+          "c0_recovery_trial": 1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 5,
+          "rule": "R-",
+          "mean_ret": -0.0005,
+          "rec100": -0.01,
+          "steady200": 0.005,
+          "timeout_rate": 0.011,
+          "correct_rate": 0.497,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        }
+      ]
+    },
+    {
+      "model": "UEB_Full",
+      "seed": 2,
+      "seg_trials": 1000,
+      "total_trials": 6000,
+      "total_steps": 246942,
+      "overall_mean_ret": 0.4075,
+      "steady200_Rplus": 0.4267,
+      "steady200_Rminus": 0.3892,
+      "rec100_C1": 0.04,
+      "rec100_C23": 0.3463,
+      "savings": 0.3063,
+      "trials_to_050_seg0": 167,
+      "W_E_seg1_drift": 0.001399,
+      "E_consolidated": true,
+      "consolidation_trial": 236,
+      "N_E_pos": 2158,
+      "n_active_contexts": 2,
+      "n_recruits": 1,
+      "n_recruits_c23": 0,
+      "n_switches": 23,
+      "seg0_c0_frac": 1.0,
+      "c23_rp_c0_frac": 0.909,
+      "c23_rm_crev_frac": 0.8905,
+      "c23_rm_crev_id": 1,
+      "c0_recovery_seg24_mean": 9.5,
+      "replay_triggers_per_trial": 0.945,
+      "replay_total_admitted": 627,
+      "s_prop_hold_mean": 0.6117,
+      "s_prop_reach_mean": 9.2661,
+      "s_prop_at_replay_mean": 0.2173,
+      "max_abs_weight": 0.2965,
+      "n_nan": 0,
+      "n_inf": 0,
+      "elapsed_s": 361.15,
+      "steps_per_sec": 683.8,
+      "segments": [
+        {
+          "seg_idx": 0,
+          "rule": "R+",
+          "mean_ret": 0.6535,
+          "rec100": 0.21,
+          "steady200": 0.86,
+          "timeout_rate": 0.027,
+          "correct_rate": 0.82,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000,
+            0
+          ]
+        },
+        {
+          "seg_idx": 1,
+          "rule": "R-",
+          "mean_ret": 0.4895,
+          "rec100": -0.13,
+          "steady200": 0.475,
+          "timeout_rate": 0.015,
+          "correct_rate": 0.741,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            10,
+            990
+          ]
+        },
+        {
+          "seg_idx": 2,
+          "rule": "R+",
+          "mean_ret": 0.4085,
+          "rec100": 0.36,
+          "steady200": 0.43,
+          "timeout_rate": 0.001,
+          "correct_rate": 0.704,
+          "c0_recovery_trial": 8,
+          "ctx_counts": [
+            993,
+            7
+          ]
+        },
+        {
+          "seg_idx": 3,
+          "rule": "R-",
+          "mean_ret": 0.2845,
+          "rec100": 0.4,
+          "steady200": 0.2825,
+          "timeout_rate": 0.001,
+          "correct_rate": 0.642,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            126,
+            874
+          ]
+        },
+        {
+          "seg_idx": 4,
+          "rule": "R+",
+          "mean_ret": 0.2245,
+          "rec100": 0.4,
+          "steady200": -0.01,
+          "timeout_rate": 0.005,
+          "correct_rate": 0.611,
+          "c0_recovery_trial": 11,
+          "ctx_counts": [
+            825,
+            175
+          ]
+        },
+        {
+          "seg_idx": 5,
+          "rule": "R-",
+          "mean_ret": 0.3845,
+          "rec100": 0.225,
+          "steady200": 0.41,
+          "timeout_rate": 0.005,
+          "correct_rate": 0.691,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            93,
+            907
+          ]
+        }
+      ]
+    },
+    {
+      "model": "Stream_AC",
+      "seed": 3,
+      "seg_trials": 1000,
+      "total_trials": 6000,
+      "total_steps": 255389,
+      "overall_mean_ret": -0.0186,
+      "steady200_Rplus": -0.0367,
+      "steady200_Rminus": 0.0058,
+      "rec100_C1": -0.03,
+      "rec100_C23": -0.0425,
+      "savings": -0.0125,
+      "trials_to_050_seg0": 1000,
+      "W_E_seg1_drift": 0.227866,
+      "E_consolidated": true,
+      "consolidation_trial": 2160,
+      "N_E_pos": 2862,
+      "n_active_contexts": 1,
+      "n_recruits": 0,
+      "n_recruits_c23": 0,
+      "n_switches": 0,
+      "seg0_c0_frac": 1.0,
+      "c23_rp_c0_frac": 1.0,
+      "c23_rm_crev_frac": 0.0,
+      "c23_rm_crev_id": 0,
+      "c0_recovery_seg24_mean": 1.0,
+      "replay_triggers_per_trial": 0.0,
+      "replay_total_admitted": 0,
+      "s_prop_hold_mean": 0.0,
+      "s_prop_reach_mean": 0.0,
+      "s_prop_at_replay_mean": 0.0,
+      "max_abs_weight": 0.5571,
+      "n_nan": 0,
+      "n_inf": 0,
+      "elapsed_s": 97.49,
+      "steps_per_sec": 2619.5,
+      "segments": [
+        {
+          "seg_idx": 0,
+          "rule": "R+",
+          "mean_ret": -0.0325,
+          "rec100": -0.005,
+          "steady200": -0.0875,
+          "timeout_rate": 0.055,
+          "correct_rate": 0.47,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 1,
+          "rule": "R-",
+          "mean_ret": -0.023,
+          "rec100": -0.055,
+          "steady200": 0.0525,
+          "timeout_rate": 0.086,
+          "correct_rate": 0.467,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 2,
+          "rule": "R+",
+          "mean_ret": -0.016,
+          "rec100": -0.045,
+          "steady200": -0.0175,
+          "timeout_rate": 0.092,
+          "correct_rate": 0.469,
+          "c0_recovery_trial": 1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 3,
+          "rule": "R-",
+          "mean_ret": -0.0245,
+          "rec100": -0.095,
+          "steady200": -0.03,
+          "timeout_rate": 0.059,
+          "correct_rate": 0.473,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 4,
+          "rule": "R+",
+          "mean_ret": -0.0095,
+          "rec100": -0.03,
+          "steady200": -0.005,
+          "timeout_rate": 0.021,
+          "correct_rate": 0.49,
+          "c0_recovery_trial": 1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 5,
+          "rule": "R-",
+          "mean_ret": -0.006,
+          "rec100": 0.0,
+          "steady200": -0.005,
+          "timeout_rate": 0.016,
+          "correct_rate": 0.493,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        }
+      ]
+    },
+    {
+      "model": "Stream_AC_DeepMem",
+      "seed": 3,
+      "seg_trials": 1000,
+      "total_trials": 6000,
+      "total_steps": 247636,
+      "overall_mean_ret": 0.0812,
+      "steady200_Rplus": 0.2342,
+      "steady200_Rminus": -0.0042,
+      "rec100_C1": -0.2625,
+      "rec100_C23": -0.0125,
+      "savings": 0.25,
+      "trials_to_050_seg0": 211,
+      "W_E_seg1_drift": 0.120138,
+      "E_consolidated": true,
+      "consolidation_trial": 270,
+      "N_E_pos": 3221,
+      "n_active_contexts": 1,
+      "n_recruits": 0,
+      "n_recruits_c23": 0,
+      "n_switches": 0,
+      "seg0_c0_frac": 1.0,
+      "c23_rp_c0_frac": 1.0,
+      "c23_rm_crev_frac": 0.0,
+      "c23_rm_crev_id": 0,
+      "c0_recovery_seg24_mean": 1.0,
+      "replay_triggers_per_trial": 0.0,
+      "replay_total_admitted": 0,
+      "s_prop_hold_mean": 0.3657,
+      "s_prop_reach_mean": 6.2903,
+      "s_prop_at_replay_mean": 0.0,
+      "max_abs_weight": 0.2615,
+      "n_nan": 0,
+      "n_inf": 0,
+      "elapsed_s": 337.24,
+      "steps_per_sec": 734.3,
+      "segments": [
+        {
+          "seg_idx": 0,
+          "rule": "R+",
+          "mean_ret": 0.5665,
+          "rec100": -0.03,
+          "steady200": 0.71,
+          "timeout_rate": 0.049,
+          "correct_rate": 0.771,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 1,
+          "rule": "R-",
+          "mean_ret": -0.062,
+          "rec100": -0.495,
+          "steady200": 0.0,
+          "timeout_rate": 0.008,
+          "correct_rate": 0.467,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 2,
+          "rule": "R+",
+          "mean_ret": 0.001,
+          "rec100": 0.0,
+          "steady200": 0.0,
+          "timeout_rate": 0.002,
+          "correct_rate": 0.5,
+          "c0_recovery_trial": 1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 3,
+          "rule": "R-",
+          "mean_ret": -0.0095,
+          "rec100": -0.045,
+          "steady200": -0.005,
+          "timeout_rate": 0.009,
+          "correct_rate": 0.493,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 4,
+          "rule": "R+",
+          "mean_ret": -0.0035,
+          "rec100": -0.01,
+          "steady200": -0.0075,
+          "timeout_rate": 0.013,
+          "correct_rate": 0.495,
+          "c0_recovery_trial": 1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 5,
+          "rule": "R-",
+          "mean_ret": -0.0055,
+          "rec100": 0.005,
+          "steady200": -0.0075,
+          "timeout_rate": 0.009,
+          "correct_rate": 0.495,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        }
+      ]
+    },
+    {
+      "model": "UEB_NoReplay",
+      "seed": 3,
+      "seg_trials": 1000,
+      "total_trials": 6000,
+      "total_steps": 249560,
+      "overall_mean_ret": 0.5112,
+      "steady200_Rplus": 0.4842,
+      "steady200_Rminus": 0.53,
+      "rec100_C1": -0.2025,
+      "rec100_C23": 0.515,
+      "savings": 0.7175,
+      "trials_to_050_seg0": 211,
+      "W_E_seg1_drift": 0.003927,
+      "E_consolidated": true,
+      "consolidation_trial": 270,
+      "N_E_pos": 2267,
+      "n_active_contexts": 2,
+      "n_recruits": 1,
+      "n_recruits_c23": 0,
+      "n_switches": 8,
+      "seg0_c0_frac": 1.0,
+      "c23_rp_c0_frac": 0.9945,
+      "c23_rm_crev_frac": 0.973,
+      "c23_rm_crev_id": 1,
+      "c0_recovery_seg24_mean": 6.5,
+      "replay_triggers_per_trial": 0.0,
+      "replay_total_admitted": 0,
+      "s_prop_hold_mean": 0.5221,
+      "s_prop_reach_mean": 10.7281,
+      "s_prop_at_replay_mean": 0.0,
+      "max_abs_weight": 0.1873,
+      "n_nan": 0,
+      "n_inf": 0,
+      "elapsed_s": 347.21,
+      "steps_per_sec": 718.8,
+      "segments": [
+        {
+          "seg_idx": 0,
+          "rule": "R+",
+          "mean_ret": 0.595,
+          "rec100": -0.03,
+          "steady200": 0.8525,
+          "timeout_rate": 0.046,
+          "correct_rate": 0.786,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000,
+            0
+          ]
+        },
+        {
+          "seg_idx": 1,
+          "rule": "R-",
+          "mean_ret": 0.4165,
+          "rec100": -0.375,
+          "steady200": 0.56,
+          "timeout_rate": 0.049,
+          "correct_rate": 0.696,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            22,
+            978
+          ]
+        },
+        {
+          "seg_idx": 2,
+          "rule": "R+",
+          "mean_ret": 0.516,
+          "rec100": 0.76,
+          "steady200": 0.37,
+          "timeout_rate": 0.0,
+          "correct_rate": 0.758,
+          "c0_recovery_trial": 4,
+          "ctx_counts": [
+            997,
+            3
+          ]
+        },
+        {
+          "seg_idx": 3,
+          "rule": "R-",
+          "mean_ret": 0.548,
+          "rec100": 0.38,
+          "steady200": 0.59,
+          "timeout_rate": 0.0,
+          "correct_rate": 0.774,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            3,
+            997
+          ]
+        },
+        {
+          "seg_idx": 4,
+          "rule": "R+",
+          "mean_ret": 0.406,
+          "rec100": 0.44,
+          "steady200": 0.23,
+          "timeout_rate": 0.0,
+          "correct_rate": 0.703,
+          "c0_recovery_trial": 9,
+          "ctx_counts": [
+            992,
+            8
+          ]
+        },
+        {
+          "seg_idx": 5,
+          "rule": "R-",
+          "mean_ret": 0.586,
+          "rec100": 0.48,
+          "steady200": 0.44,
+          "timeout_rate": 0.0,
+          "correct_rate": 0.793,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            51,
+            949
+          ]
+        }
+      ]
+    },
+    {
+      "model": "UEB_NoInhib",
+      "seed": 3,
+      "seg_trials": 1000,
+      "total_trials": 6000,
+      "total_steps": 256397,
+      "overall_mean_ret": 0.1628,
+      "steady200_Rplus": 0.5983,
+      "steady200_Rminus": -0.035,
+      "rec100_C1": -0.2325,
+      "rec100_C23": -0.3213,
+      "savings": -0.0888,
+      "trials_to_050_seg0": 184,
+      "W_E_seg1_drift": 0.197138,
+      "E_consolidated": true,
+      "consolidation_trial": 230,
+      "N_E_pos": 3423,
+      "n_active_contexts": 1,
+      "n_recruits": 0,
+      "n_recruits_c23": 0,
+      "n_switches": 0,
+      "seg0_c0_frac": 1.0,
+      "c23_rp_c0_frac": 1.0,
+      "c23_rm_crev_frac": 0.0,
+      "c23_rm_crev_id": 0,
+      "c0_recovery_seg24_mean": 1.0,
+      "replay_triggers_per_trial": 1.663,
+      "replay_total_admitted": 976,
+      "s_prop_hold_mean": 0.584,
+      "s_prop_reach_mean": 9.5855,
+      "s_prop_at_replay_mean": 0.2245,
+      "max_abs_weight": 0.4365,
+      "n_nan": 0,
+      "n_inf": 0,
+      "elapsed_s": 353.8,
+      "steps_per_sec": 724.7,
+      "segments": [
+        {
+          "seg_idx": 0,
+          "rule": "R+",
+          "mean_ret": 0.654,
+          "rec100": 0.245,
+          "steady200": 0.785,
+          "timeout_rate": 0.02,
+          "correct_rate": 0.822,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 1,
+          "rule": "R-",
+          "mean_ret": -0.0805,
+          "rec100": -0.71,
+          "steady200": 0.0,
+          "timeout_rate": 0.007,
+          "correct_rate": 0.458,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 2,
+          "rule": "R+",
+          "mean_ret": 0.476,
+          "rec100": -0.015,
+          "steady200": 0.6325,
+          "timeout_rate": 0.008,
+          "correct_rate": 0.736,
+          "c0_recovery_trial": 1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 3,
+          "rule": "R-",
+          "mean_ret": -0.153,
+          "rec100": -0.66,
+          "steady200": -0.08,
+          "timeout_rate": 0.058,
+          "correct_rate": 0.409,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 4,
+          "rule": "R+",
+          "mean_ret": 0.2395,
+          "rec100": -0.11,
+          "steady200": 0.3775,
+          "timeout_rate": 0.059,
+          "correct_rate": 0.605,
+          "c0_recovery_trial": 1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 5,
+          "rule": "R-",
+          "mean_ret": -0.159,
+          "rec100": -0.5,
+          "steady200": -0.025,
+          "timeout_rate": 0.11,
+          "correct_rate": 0.393,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        }
+      ]
+    },
+    {
+      "model": "UEB_NoDeepMem",
+      "seed": 3,
+      "seg_trials": 1000,
+      "total_trials": 6000,
+      "total_steps": 246074,
+      "overall_mean_ret": -0.006,
+      "steady200_Rplus": -0.0083,
+      "steady200_Rminus": 0.0033,
+      "rec100_C1": -0.035,
+      "rec100_C23": 0.0075,
+      "savings": 0.0425,
+      "trials_to_050_seg0": 1000,
+      "W_E_seg1_drift": 0.193533,
+      "E_consolidated": false,
+      "consolidation_trial": -1,
+      "N_E_pos": 2964,
+      "n_active_contexts": 1,
+      "n_recruits": 0,
+      "n_recruits_c23": 0,
+      "n_switches": 0,
+      "seg0_c0_frac": 1.0,
+      "c23_rp_c0_frac": 1.0,
+      "c23_rm_crev_frac": 0.0,
+      "c23_rm_crev_id": 0,
+      "c0_recovery_seg24_mean": 1.0,
+      "replay_triggers_per_trial": 1.807,
+      "replay_total_admitted": 2454,
+      "s_prop_hold_mean": 0.773,
+      "s_prop_reach_mean": 5.6431,
+      "s_prop_at_replay_mean": 0.2487,
+      "max_abs_weight": 1.4484,
+      "n_nan": 0,
+      "n_inf": 0,
+      "elapsed_s": 201.85,
+      "steps_per_sec": 1219.1,
+      "segments": [
+        {
+          "seg_idx": 0,
+          "rule": "R+",
+          "mean_ret": -0.017,
+          "rec100": -0.07,
+          "steady200": 0.0025,
+          "timeout_rate": 0.026,
+          "correct_rate": 0.485,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 1,
+          "rule": "R-",
+          "mean_ret": 0.0,
+          "rec100": 0.0,
+          "steady200": 0.0,
+          "timeout_rate": 0.0,
+          "correct_rate": 0.5,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 2,
+          "rule": "R+",
+          "mean_ret": -0.0065,
+          "rec100": 0.0,
+          "steady200": -0.02,
+          "timeout_rate": 0.023,
+          "correct_rate": 0.491,
+          "c0_recovery_trial": 1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 3,
+          "rule": "R-",
+          "mean_ret": -0.014,
+          "rec100": 0.005,
+          "steady200": 0.0,
+          "timeout_rate": 0.012,
+          "correct_rate": 0.49,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 4,
+          "rule": "R+",
+          "mean_ret": 0.004,
+          "rec100": 0.025,
+          "steady200": -0.0075,
+          "timeout_rate": 0.008,
+          "correct_rate": 0.5,
+          "c0_recovery_trial": 1,
+          "ctx_counts": [
+            1000
+          ]
+        },
+        {
+          "seg_idx": 5,
+          "rule": "R-",
+          "mean_ret": -0.0025,
+          "rec100": 0.0,
+          "steady200": 0.01,
+          "timeout_rate": 0.003,
+          "correct_rate": 0.498,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000
+          ]
+        }
+      ]
+    },
+    {
+      "model": "UEB_Full",
+      "seed": 3,
+      "seg_trials": 1000,
+      "total_trials": 6000,
+      "total_steps": 250118,
+      "overall_mean_ret": 0.5232,
+      "steady200_Rplus": 0.5183,
+      "steady200_Rminus": 0.6175,
+      "rec100_C1": 0.015,
+      "rec100_C23": 0.35,
+      "savings": 0.335,
+      "trials_to_050_seg0": 184,
+      "W_E_seg1_drift": 0.002193,
+      "E_consolidated": true,
+      "consolidation_trial": 230,
+      "N_E_pos": 2294,
+      "n_active_contexts": 2,
+      "n_recruits": 1,
+      "n_recruits_c23": 0,
+      "n_switches": 5,
+      "seg0_c0_frac": 1.0,
+      "c23_rp_c0_frac": 0.9915,
+      "c23_rm_crev_frac": 0.992,
+      "c23_rm_crev_id": 1,
+      "c0_recovery_seg24_mean": 9.5,
+      "replay_triggers_per_trial": 0.959,
+      "replay_total_admitted": 643,
+      "s_prop_hold_mean": 0.5476,
+      "s_prop_reach_mean": 10.3947,
+      "s_prop_at_replay_mean": 0.219,
+      "max_abs_weight": 0.2237,
+      "n_nan": 0,
+      "n_inf": 0,
+      "elapsed_s": 213.61,
+      "steps_per_sec": 1170.9,
+      "segments": [
+        {
+          "seg_idx": 0,
+          "rule": "R+",
+          "mean_ret": 0.6915,
+          "rec100": 0.245,
+          "steady200": 0.85,
+          "timeout_rate": 0.011,
+          "correct_rate": 0.843,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            1000,
+            0
+          ]
+        },
+        {
+          "seg_idx": 1,
+          "rule": "R-",
+          "mean_ret": 0.508,
+          "rec100": -0.215,
+          "steady200": 0.6,
+          "timeout_rate": 0.028,
+          "correct_rate": 0.747,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            13,
+            987
+          ]
+        },
+        {
+          "seg_idx": 2,
+          "rule": "R+",
+          "mean_ret": 0.465,
+          "rec100": 0.265,
+          "steady200": 0.355,
+          "timeout_rate": 0.01,
+          "correct_rate": 0.73,
+          "c0_recovery_trial": 9,
+          "ctx_counts": [
+            992,
+            8
+          ]
+        },
+        {
+          "seg_idx": 3,
+          "rule": "R-",
+          "mean_ret": 0.4595,
+          "rec100": 0.345,
+          "steady200": 0.58,
+          "timeout_rate": 0.027,
+          "correct_rate": 0.723,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            6,
+            994
+          ]
+        },
+        {
+          "seg_idx": 4,
+          "rule": "R+",
+          "mean_ret": 0.439,
+          "rec100": 0.385,
+          "steady200": 0.35,
+          "timeout_rate": 0.002,
+          "correct_rate": 0.719,
+          "c0_recovery_trial": 10,
+          "ctx_counts": [
+            991,
+            9
+          ]
+        },
+        {
+          "seg_idx": 5,
+          "rule": "R-",
+          "mean_ret": 0.5765,
+          "rec100": 0.405,
+          "steady200": 0.6725,
+          "timeout_rate": 0.005,
+          "correct_rate": 0.787,
+          "c0_recovery_trial": -1,
+          "ctx_counts": [
+            10,
+            990
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "Stream_AC": {
+      "n_seeds": 3,
+      "overall": {
+        "mean": -0.0424,
+        "pop_sd": 0.0308,
+        "sample_sd": 0.0377
+      },
+      "steady200_Rplus": {
+        "mean": -0.0431,
+        "pop_sd": 0.0279,
+        "sample_sd": 0.0342
+      },
+      "steady200_Rminus": {
+        "mean": -0.0508,
+        "pop_sd": 0.0676,
+        "sample_sd": 0.0828
+      },
+      "rec100_C1": {
+        "mean": -0.04,
+        "pop_sd": 0.0159,
+        "sample_sd": 0.0195
+      },
+      "rec100_C23": {
+        "mean": -0.0517,
+        "pop_sd": 0.0166,
+        "sample_sd": 0.0204
+      },
+      "savings": {
+        "mean": -0.0117,
+        "pop_sd": 0.0012,
+        "sample_sd": 0.0014
+      },
+      "trials_to_050_seg0": {
+        "mean": 1000.0,
+        "pop_sd": 0.0,
+        "sample_sd": 0.0
+      },
+      "W_E_seg1_drift": {
+        "mean": 0.2094,
+        "pop_sd": 0.0375,
+        "sample_sd": 0.0459
+      },
+      "n_active_contexts": {
+        "mean": 1.0,
+        "pop_sd": 0.0,
+        "sample_sd": 0.0
+      },
+      "n_recruits_c23": {
+        "mean": 0.0,
+        "pop_sd": 0.0,
+        "sample_sd": 0.0
+      },
+      "seg0_c0_frac": {
+        "mean": 1.0,
+        "pop_sd": 0.0,
+        "sample_sd": 0.0
+      },
+      "c23_rp_c0_frac": {
+        "mean": 1.0,
+        "pop_sd": 0.0,
+        "sample_sd": 0.0
+      },
+      "c23_rm_crev_frac": {
+        "mean": 0.0,
+        "pop_sd": 0.0,
+        "sample_sd": 0.0
+      },
+      "c0_recovery_seg24_mean": {
+        "mean": 1.0,
+        "pop_sd": 0.0,
+        "sample_sd": 0.0
+      },
+      "max_abs_weight_max": 0.6465,
+      "total_nan": 0,
+      "total_inf": 0
+    },
+    "Stream_AC_DeepMem": {
+      "n_seeds": 3,
+      "overall": {
+        "mean": 0.1007,
+        "pop_sd": 0.0334,
+        "sample_sd": 0.0409
+      },
+      "steady200_Rplus": {
+        "mean": 0.3364,
+        "pop_sd": 0.1284,
+        "sample_sd": 0.1573
+      },
+      "steady200_Rminus": {
+        "mean": -0.0014,
+        "pop_sd": 0.0033,
+        "sample_sd": 0.0041
+      },
+      "rec100_C1": {
+        "mean": -0.3858,
+        "pop_sd": 0.109,
+        "sample_sd": 0.1334
+      },
+      "rec100_C23": {
+        "mean": -0.0683,
+        "pop_sd": 0.0879,
+        "sample_sd": 0.1077
+      },
+      "savings": {
+        "mean": 0.3175,
+        "pop_sd": 0.0495,
+        "sample_sd": 0.0607
+      },
+      "trials_to_050_seg0": {
+        "mean": 186.3333,
+        "pop_sd": 17.9134,
+        "sample_sd": 21.9393
+      },
+      "W_E_seg1_drift": {
+        "mean": 0.1547,
+        "pop_sd": 0.0245,
+        "sample_sd": 0.03
+      },
+      "n_active_contexts": {
+        "mean": 1.0,
+        "pop_sd": 0.0,
+        "sample_sd": 0.0
+      },
+      "n_recruits_c23": {
+        "mean": 0.0,
+        "pop_sd": 0.0,
+        "sample_sd": 0.0
+      },
+      "seg0_c0_frac": {
+        "mean": 1.0,
+        "pop_sd": 0.0,
+        "sample_sd": 0.0
+      },
+      "c23_rp_c0_frac": {
+        "mean": 1.0,
+        "pop_sd": 0.0,
+        "sample_sd": 0.0
+      },
+      "c23_rm_crev_frac": {
+        "mean": 0.0,
+        "pop_sd": 0.0,
+        "sample_sd": 0.0
+      },
+      "c0_recovery_seg24_mean": {
+        "mean": 1.0,
+        "pop_sd": 0.0,
+        "sample_sd": 0.0
+      },
+      "max_abs_weight_max": 0.2615,
+      "total_nan": 0,
+      "total_inf": 0
+    },
+    "UEB_NoReplay": {
+      "n_seeds": 3,
+      "overall": {
+        "mean": 0.3996,
+        "pop_sd": 0.1166,
+        "sample_sd": 0.1428
+      },
+      "steady200_Rplus": {
+        "mean": 0.4636,
+        "pop_sd": 0.0616,
+        "sample_sd": 0.0755
+      },
+      "steady200_Rminus": {
+        "mean": 0.4142,
+        "pop_sd": 0.1431,
+        "sample_sd": 0.1753
+      },
+      "rec100_C1": {
+        "mean": -0.1792,
+        "pop_sd": 0.0498,
+        "sample_sd": 0.0609
+      },
+      "rec100_C23": {
+        "mean": 0.2725,
+        "pop_sd": 0.2658,
+        "sample_sd": 0.3255
+      },
+      "savings": {
+        "mean": 0.4517,
+        "pop_sd": 0.3128,
+        "sample_sd": 0.3831
+      },
+      "trials_to_050_seg0": {
+        "mean": 186.3333,
+        "pop_sd": 17.9134,
+        "sample_sd": 21.9393
+      },
+      "W_E_seg1_drift": {
+        "mean": 0.0046,
+        "pop_sd": 0.0017,
+        "sample_sd": 0.0021
+      },
+      "n_active_contexts": {
+        "mean": 2.0,
+        "pop_sd": 0.0,
+        "sample_sd": 0.0
+      },
+      "n_recruits_c23": {
+        "mean": 0.0,
+        "pop_sd": 0.0,
+        "sample_sd": 0.0
+      },
+      "seg0_c0_frac": {
+        "mean": 1.0,
+        "pop_sd": 0.0,
+        "sample_sd": 0.0
+      },
+      "c23_rp_c0_frac": {
+        "mean": 0.927,
+        "pop_sd": 0.0916,
+        "sample_sd": 0.1122
+      },
+      "c23_rm_crev_frac": {
+        "mean": 0.9052,
+        "pop_sd": 0.0608,
+        "sample_sd": 0.0745
+      },
+      "c0_recovery_seg24_mean": {
+        "mean": 35.6667,
+        "pop_sd": 37.4262,
+        "sample_sd": 45.8376
+      },
+      "max_abs_weight_max": 0.2274,
+      "total_nan": 0,
+      "total_inf": 0
+    },
+    "UEB_NoInhib": {
+      "n_seeds": 3,
+      "overall": {
+        "mean": 0.154,
+        "pop_sd": 0.0122,
+        "sample_sd": 0.0149
+      },
+      "steady200_Rplus": {
+        "mean": 0.4683,
+        "pop_sd": 0.0919,
+        "sample_sd": 0.1126
+      },
+      "steady200_Rminus": {
+        "mean": 0.1708,
+        "pop_sd": 0.1467,
+        "sample_sd": 0.1796
+      },
+      "rec100_C1": {
+        "mean": -0.2367,
+        "pop_sd": 0.0196,
+        "sample_sd": 0.024
+      },
+      "rec100_C23": {
+        "mean": -0.2938,
+        "pop_sd": 0.0556,
+        "sample_sd": 0.0681
+      },
+      "savings": {
+        "mean": -0.0571,
+        "pop_sd": 0.0749,
+        "sample_sd": 0.0917
+      },
+      "trials_to_050_seg0": {
+        "mean": 162.6667,
+        "pop_sd": 19.4308,
+        "sample_sd": 23.7978
+      },
+      "W_E_seg1_drift": {
+        "mean": 0.2296,
+        "pop_sd": 0.0259,
+        "sample_sd": 0.0317
+      },
+      "n_active_contexts": {
+        "mean": 1.0,
+        "pop_sd": 0.0,
+        "sample_sd": 0.0
+      },
+      "n_recruits_c23": {
+        "mean": 0.0,
+        "pop_sd": 0.0,
+        "sample_sd": 0.0
+      },
+      "seg0_c0_frac": {
+        "mean": 1.0,
+        "pop_sd": 0.0,
+        "sample_sd": 0.0
+      },
+      "c23_rp_c0_frac": {
+        "mean": 1.0,
+        "pop_sd": 0.0,
+        "sample_sd": 0.0
+      },
+      "c23_rm_crev_frac": {
+        "mean": 0.0,
+        "pop_sd": 0.0,
+        "sample_sd": 0.0
+      },
+      "c0_recovery_seg24_mean": {
+        "mean": 1.0,
+        "pop_sd": 0.0,
+        "sample_sd": 0.0
+      },
+      "max_abs_weight_max": 0.5134,
+      "total_nan": 0,
+      "total_inf": 0
+    },
+    "UEB_NoDeepMem": {
+      "n_seeds": 3,
+      "overall": {
+        "mean": -0.0073,
+        "pop_sd": 0.0009,
+        "sample_sd": 0.0011
+      },
+      "steady200_Rplus": {
+        "mean": -0.0006,
+        "pop_sd": 0.0068,
+        "sample_sd": 0.0084
+      },
+      "steady200_Rminus": {
+        "mean": -0.002,
+        "pop_sd": 0.0037,
+        "sample_sd": 0.0046
+      },
+      "rec100_C1": {
+        "mean": -0.065,
+        "pop_sd": 0.0424,
+        "sample_sd": 0.052
+      },
+      "rec100_C23": {
+        "mean": -0.0004,
+        "pop_sd": 0.0121,
+        "sample_sd": 0.0148
+      },
+      "savings": {
+        "mean": 0.0646,
+        "pop_sd": 0.05,
+        "sample_sd": 0.0612
+      },
+      "trials_to_050_seg0": {
+        "mean": 1000.0,
+        "pop_sd": 0.0,
+        "sample_sd": 0.0
+      },
+      "W_E_seg1_drift": {
+        "mean": 0.3395,
+        "pop_sd": 0.155,
+        "sample_sd": 0.1898
+      },
+      "n_active_contexts": {
+        "mean": 1.0,
+        "pop_sd": 0.0,
+        "sample_sd": 0.0
+      },
+      "n_recruits_c23": {
+        "mean": 0.0,
+        "pop_sd": 0.0,
+        "sample_sd": 0.0
+      },
+      "seg0_c0_frac": {
+        "mean": 1.0,
+        "pop_sd": 0.0,
+        "sample_sd": 0.0
+      },
+      "c23_rp_c0_frac": {
+        "mean": 1.0,
+        "pop_sd": 0.0,
+        "sample_sd": 0.0
+      },
+      "c23_rm_crev_frac": {
+        "mean": 0.0,
+        "pop_sd": 0.0,
+        "sample_sd": 0.0
+      },
+      "c0_recovery_seg24_mean": {
+        "mean": 1.0,
+        "pop_sd": 0.0,
+        "sample_sd": 0.0
+      },
+      "max_abs_weight_max": 3.1223,
+      "total_nan": 0,
+      "total_inf": 0
+    },
+    "UEB_Full": {
+      "n_seeds": 3,
+      "overall": {
+        "mean": 0.4588,
+        "pop_sd": 0.0481,
+        "sample_sd": 0.059
+      },
+      "steady200_Rplus": {
+        "mean": 0.4894,
+        "pop_sd": 0.0444,
+        "sample_sd": 0.0544
+      },
+      "steady200_Rminus": {
+        "mean": 0.5239,
+        "pop_sd": 0.0976,
+        "sample_sd": 0.1196
+      },
+      "rec100_C1": {
+        "mean": -0.01,
+        "pop_sd": 0.054,
+        "sample_sd": 0.0661
+      },
+      "rec100_C23": {
+        "mean": 0.3371,
+        "pop_sd": 0.0157,
+        "sample_sd": 0.0192
+      },
+      "savings": {
+        "mean": 0.3471,
+        "pop_sd": 0.0392,
+        "sample_sd": 0.048
+      },
+      "trials_to_050_seg0": {
+        "mean": 162.6667,
+        "pop_sd": 19.4308,
+        "sample_sd": 23.7978
+      },
+      "W_E_seg1_drift": {
+        "mean": 0.0021,
+        "pop_sd": 0.0005,
+        "sample_sd": 0.0007
+      },
+      "n_active_contexts": {
+        "mean": 2.0,
+        "pop_sd": 0.0,
+        "sample_sd": 0.0
+      },
+      "n_recruits_c23": {
+        "mean": 0.0,
+        "pop_sd": 0.0,
+        "sample_sd": 0.0
+      },
+      "seg0_c0_frac": {
+        "mean": 1.0,
+        "pop_sd": 0.0,
+        "sample_sd": 0.0
+      },
+      "c23_rp_c0_frac": {
+        "mean": 0.9623,
+        "pop_sd": 0.0378,
+        "sample_sd": 0.0463
+      },
+      "c23_rm_crev_frac": {
+        "mean": 0.946,
+        "pop_sd": 0.042,
+        "sample_sd": 0.0514
+      },
+      "c0_recovery_seg24_mean": {
+        "mean": 11.1667,
+        "pop_sd": 2.357,
+        "sample_sd": 2.8868
+      },
+      "max_abs_weight_max": 0.3006,
+      "total_nan": 0,
+      "total_inf": 0
+    }
+  },
+  "hard_line_audit": {
+    "HardLine1_sparse_replay": {
+      "PASS": false,
+      "steady_Rplus": 0.4894,
+      "steady_Rminus": 0.5239,
+      "wins_overall_vs_StreamAC_DeepMem_NoReplay": [
+        3,
+        3,
+        2
+      ],
+      "margin_vs_NoReplay": 0.0592,
+      "margin_vs_StreamAC_DeepMem": 0.3581,
+      "t050_Full_vs_NoReplay": [
+        162.6667,
+        186.3333
+      ],
+      "speedup_frac": 0.127
+    },
+    "HardLine2_inhib_savings_reuse": {
+      "PASS": false,
+      "savings_mean": 0.3471,
+      "savings_pos_seeds": 3,
+      "rec100_C23_margin_vs_NoInhib": 0.6309,
+      "rec100_C23_margin_vs_StreamAC_DeepMem": 0.4054,
+      "wins_rec100_vs_NoInhib_StreamACDM": [
+        3,
+        3
+      ],
+      "W_E_seg1_drift_mean": 0.0021,
+      "seg0_c0_frac_mean": 1.0,
+      "A_mean": 2.0,
+      "n_recruits_c23_mean": 0.0,
+      "c0_recovery_seg24_mean": 11.1667,
+      "c23_rp_c0_frac_mean": 0.9623,
+      "c23_rm_crev_frac_mean": 0.946
+    },
+    "HardLine3_deep_cue_dependence": {
+      "PASS": true,
+      "leak_abort_triggered": false,
+      "NoDeepMem_overall_mean": -0.0073,
+      "NoDeepMem_steady_mean": -0.0013,
+      "Full_minus_NoDeepMem_steady": 0.5079,
+      "wins_steady": 3
+    },
+    "HardLine4_streaming_stability": {
+      "PASS": true,
+      "total_nan": 0,
+      "total_inf": 0,
+      "max_abs_weight": 3.1223
+    },
+    "OVERALL_VERDICT": "FAIL (2/4)"
+  }
+}
