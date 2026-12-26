@@ -1,0 +1,1370 @@
+{
+  "mode": "main_bench",
+  "elapsed_s": 1031.19,
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "models": [
+    "Stream_AC_GRU_ParamMatched",
+    "Stream_AC_ParamMatched",
+    "UEB5_Full",
+    "UEB5_NoNeuronMeta",
+    "UEB5_NoReplay",
+    "UEB5_NoDecouple"
+  ],
+  "steps": 120000,
+  "runs": [
+    {
+      "model": "Stream_AC_GRU_ParamMatched",
+      "seed": 1,
+      "param_count": 66589,
+      "grad_updates": 239998,
+      "total_steps": 120000,
+      "elapsed_s": 139.79,
+      "steps_per_sec": 858.4,
+      "overall_mean_ret": -0.3912,
+      "seg0_steps_to_020": 30000,
+      "seg1_ay_first20_ret": -0.525,
+      "seg2_first20_ret": -0.34,
+      "seg3_r1_savings": -0.545,
+      "seg4_shift_mean_ret": -0.5372,
+      "seg5_by_probe_ret": -0.1417,
+      "max_abs_weight": 0.7547,
+      "n_nan": 0,
+      "n_inf": 0,
+      "segments": [
+        {
+          "seg_idx": 0,
+          "name": "Seg0_R1",
+          "n_events": 173,
+          "mean_ret": -0.2717,
+          "first20_ret": 0.015,
+          "last40_ret": -0.2775,
+          "acc": 0.1618
+        },
+        {
+          "seg_idx": 1,
+          "name": "Seg1_R1_Reval",
+          "n_events": 93,
+          "mean_ret": -0.3376,
+          "first20_ret": -0.1,
+          "last40_ret": -0.445,
+          "acc": 0.129
+        },
+        {
+          "seg_idx": 2,
+          "name": "Seg2_R2",
+          "n_events": 108,
+          "mean_ret": -0.3444,
+          "first20_ret": -0.34,
+          "last40_ret": -0.305,
+          "acc": 0.1389
+        },
+        {
+          "seg_idx": 3,
+          "name": "Seg3_R1_Rev",
+          "n_events": 78,
+          "mean_ret": -0.5103,
+          "first20_ret": -0.53,
+          "last40_ret": -0.45,
+          "acc": 0.0769
+        },
+        {
+          "seg_idx": 4,
+          "name": "Seg4_R2_Shift",
+          "n_events": 78,
+          "mean_ret": -0.5372,
+          "first20_ret": -0.605,
+          "last40_ret": -0.44,
+          "acc": 0.0897
+        },
+        {
+          "seg_idx": 5,
+          "name": "Seg5_R1_Comp",
+          "n_events": 71,
+          "mean_ret": -0.5324,
+          "first20_ret": -0.66,
+          "last40_ret": -0.4425,
+          "acc": 0.1268
+        }
+      ]
+    },
+    {
+      "model": "Stream_AC_ParamMatched",
+      "seed": 1,
+      "param_count": 45837,
+      "grad_updates": 239998,
+      "total_steps": 120000,
+      "elapsed_s": 144.12,
+      "steps_per_sec": 832.6,
+      "overall_mean_ret": -0.3437,
+      "seg0_steps_to_020": 30000,
+      "seg1_ay_first20_ret": -0.455,
+      "seg2_first20_ret": -0.435,
+      "seg3_r1_savings": -0.245,
+      "seg4_shift_mean_ret": -0.292,
+      "seg5_by_probe_ret": 0.1846,
+      "max_abs_weight": 0.5897,
+      "n_nan": 0,
+      "n_inf": 0,
+      "segments": [
+        {
+          "seg_idx": 0,
+          "name": "Seg0_R1",
+          "n_events": 176,
+          "mean_ret": -0.1761,
+          "first20_ret": -0.22,
+          "last40_ret": -0.255,
+          "acc": 0.233
+        },
+        {
+          "seg_idx": 1,
+          "name": "Seg1_R1_Reval",
+          "n_events": 100,
+          "mean_ret": -0.358,
+          "first20_ret": -0.17,
+          "last40_ret": -0.4475,
+          "acc": 0.13
+        },
+        {
+          "seg_idx": 2,
+          "name": "Seg2_R2",
+          "n_events": 83,
+          "mean_ret": -0.5892,
+          "first20_ret": -0.435,
+          "last40_ret": -0.6575,
+          "acc": 0.0843
+        },
+        {
+          "seg_idx": 3,
+          "name": "Seg3_R1_Rev",
+          "n_events": 62,
+          "mean_ret": -0.671,
+          "first20_ret": -0.465,
+          "last40_ret": -0.7625,
+          "acc": 0.0484
+        },
+        {
+          "seg_idx": 4,
+          "name": "Seg4_R2_Shift",
+          "n_events": 88,
+          "mean_ret": -0.292,
+          "first20_ret": -0.465,
+          "last40_ret": -0.13,
+          "acc": 0.2273
+        },
+        {
+          "seg_idx": 5,
+          "name": "Seg5_R1_Comp",
+          "n_events": 104,
+          "mean_ret": -0.2663,
+          "first20_ret": -0.175,
+          "last40_ret": -0.415,
+          "acc": 0.2019
+        }
+      ]
+    },
+    {
+      "model": "UEB5_Full",
+      "seed": 1,
+      "param_count": 27087,
+      "grad_updates": 265949,
+      "total_steps": 120000,
+      "elapsed_s": 132.17,
+      "steps_per_sec": 907.9,
+      "overall_mean_ret": -0.2625,
+      "seg0_steps_to_020": 30000,
+      "seg1_ay_first20_ret": -0.08,
+      "seg2_first20_ret": -0.365,
+      "seg3_r1_savings": -0.115,
+      "seg4_shift_mean_ret": -0.2427,
+      "seg5_by_probe_ret": -0.2952,
+      "max_abs_weight": 1.7333,
+      "n_nan": 0,
+      "n_inf": 0,
+      "segments": [
+        {
+          "seg_idx": 0,
+          "name": "Seg0_R1",
+          "n_events": 158,
+          "mean_ret": -0.2481,
+          "first20_ret": -0.13,
+          "last40_ret": -0.1375,
+          "acc": 0.1899
+        },
+        {
+          "seg_idx": 1,
+          "name": "Seg1_R1_Reval",
+          "n_events": 93,
+          "mean_ret": -0.2774,
+          "first20_ret": -0.245,
+          "last40_ret": -0.2075,
+          "acc": 0.172
+        },
+        {
+          "seg_idx": 2,
+          "name": "Seg2_R2",
+          "n_events": 115,
+          "mean_ret": -0.2096,
+          "first20_ret": -0.365,
+          "last40_ret": -0.1525,
+          "acc": 0.2261
+        },
+        {
+          "seg_idx": 3,
+          "name": "Seg3_R1_Rev",
+          "n_events": 88,
+          "mean_ret": -0.3125,
+          "first20_ret": -0.245,
+          "last40_ret": -0.29,
+          "acc": 0.1477
+        },
+        {
+          "seg_idx": 4,
+          "name": "Seg4_R2_Shift",
+          "n_events": 103,
+          "mean_ret": -0.2427,
+          "first20_ret": -0.405,
+          "last40_ret": -0.2425,
+          "acc": 0.1748
+        },
+        {
+          "seg_idx": 5,
+          "name": "Seg5_R1_Comp",
+          "n_events": 96,
+          "mean_ret": -0.3104,
+          "first20_ret": -0.455,
+          "last40_ret": -0.325,
+          "acc": 0.1458
+        }
+      ]
+    },
+    {
+      "model": "UEB5_NoNeuronMeta",
+      "seed": 1,
+      "param_count": 27087,
+      "grad_updates": 265949,
+      "total_steps": 120000,
+      "elapsed_s": 130.0,
+      "steps_per_sec": 923.0,
+      "overall_mean_ret": -0.2625,
+      "seg0_steps_to_020": 30000,
+      "seg1_ay_first20_ret": -0.08,
+      "seg2_first20_ret": -0.365,
+      "seg3_r1_savings": -0.115,
+      "seg4_shift_mean_ret": -0.2427,
+      "seg5_by_probe_ret": -0.2952,
+      "max_abs_weight": 1.7333,
+      "n_nan": 0,
+      "n_inf": 0,
+      "segments": [
+        {
+          "seg_idx": 0,
+          "name": "Seg0_R1",
+          "n_events": 158,
+          "mean_ret": -0.2481,
+          "first20_ret": -0.13,
+          "last40_ret": -0.1375,
+          "acc": 0.1899
+        },
+        {
+          "seg_idx": 1,
+          "name": "Seg1_R1_Reval",
+          "n_events": 93,
+          "mean_ret": -0.2774,
+          "first20_ret": -0.245,
+          "last40_ret": -0.2075,
+          "acc": 0.172
+        },
+        {
+          "seg_idx": 2,
+          "name": "Seg2_R2",
+          "n_events": 115,
+          "mean_ret": -0.2096,
+          "first20_ret": -0.365,
+          "last40_ret": -0.1525,
+          "acc": 0.2261
+        },
+        {
+          "seg_idx": 3,
+          "name": "Seg3_R1_Rev",
+          "n_events": 88,
+          "mean_ret": -0.3125,
+          "first20_ret": -0.245,
+          "last40_ret": -0.29,
+          "acc": 0.1477
+        },
+        {
+          "seg_idx": 4,
+          "name": "Seg4_R2_Shift",
+          "n_events": 103,
+          "mean_ret": -0.2427,
+          "first20_ret": -0.405,
+          "last40_ret": -0.2425,
+          "acc": 0.1748
+        },
+        {
+          "seg_idx": 5,
+          "name": "Seg5_R1_Comp",
+          "n_events": 96,
+          "mean_ret": -0.3104,
+          "first20_ret": -0.455,
+          "last40_ret": -0.325,
+          "acc": 0.1458
+        }
+      ]
+    },
+    {
+      "model": "UEB5_NoReplay",
+      "seed": 1,
+      "param_count": 27087,
+      "grad_updates": 239998,
+      "total_steps": 120000,
+      "elapsed_s": 102.46,
+      "steps_per_sec": 1171.2,
+      "overall_mean_ret": -0.2199,
+      "seg0_steps_to_020": 30000,
+      "seg1_ay_first20_ret": -0.1,
+      "seg2_first20_ret": -0.435,
+      "seg3_r1_savings": -0.305,
+      "seg4_shift_mean_ret": -0.217,
+      "seg5_by_probe_ret": -0.088,
+      "max_abs_weight": 1.6722,
+      "n_nan": 0,
+      "n_inf": 0,
+      "segments": [
+        {
+          "seg_idx": 0,
+          "name": "Seg0_R1",
+          "n_events": 164,
+          "mean_ret": -0.211,
+          "first20_ret": 0.11,
+          "last40_ret": -0.2925,
+          "acc": 0.2134
+        },
+        {
+          "seg_idx": 1,
+          "name": "Seg1_R1_Reval",
+          "n_events": 101,
+          "mean_ret": -0.097,
+          "first20_ret": 0.06,
+          "last40_ret": -0.02,
+          "acc": 0.2871
+        },
+        {
+          "seg_idx": 2,
+          "name": "Seg2_R2",
+          "n_events": 111,
+          "mean_ret": -0.2477,
+          "first20_ret": -0.435,
+          "last40_ret": -0.2075,
+          "acc": 0.1892
+        },
+        {
+          "seg_idx": 3,
+          "name": "Seg3_R1_Rev",
+          "n_events": 90,
+          "mean_ret": -0.2511,
+          "first20_ret": -0.195,
+          "last40_ret": -0.3275,
+          "acc": 0.1778
+        },
+        {
+          "seg_idx": 4,
+          "name": "Seg4_R2_Shift",
+          "n_events": 100,
+          "mean_ret": -0.217,
+          "first20_ret": 0.015,
+          "last40_ret": -0.34,
+          "acc": 0.22
+        },
+        {
+          "seg_idx": 5,
+          "name": "Seg5_R1_Comp",
+          "n_events": 104,
+          "mean_ret": -0.299,
+          "first20_ret": -0.31,
+          "last40_ret": -0.255,
+          "acc": 0.1442
+        }
+      ]
+    },
+    {
+      "model": "UEB5_NoDecouple",
+      "seed": 1,
+      "param_count": 21917,
+      "grad_updates": 266193,
+      "total_steps": 120000,
+      "elapsed_s": 98.94,
+      "steps_per_sec": 1212.9,
+      "overall_mean_ret": -0.246,
+      "seg0_steps_to_020": 30000,
+      "seg1_ay_first20_ret": -0.13,
+      "seg2_first20_ret": -0.03,
+      "seg3_r1_savings": -0.095,
+      "seg4_shift_mean_ret": -0.2128,
+      "seg5_by_probe_ret": -0.0864,
+      "max_abs_weight": 1.9674,
+      "n_nan": 0,
+      "n_inf": 0,
+      "segments": [
+        {
+          "seg_idx": 0,
+          "name": "Seg0_R1",
+          "n_events": 162,
+          "mean_ret": -0.2877,
+          "first20_ret": -0.46,
+          "last40_ret": -0.45,
+          "acc": 0.1728
+        },
+        {
+          "seg_idx": 1,
+          "name": "Seg1_R1_Reval",
+          "n_events": 115,
+          "mean_ret": -0.24,
+          "first20_ret": -0.385,
+          "last40_ret": -0.1725,
+          "acc": 0.1826
+        },
+        {
+          "seg_idx": 2,
+          "name": "Seg2_R2",
+          "n_events": 108,
+          "mean_ret": -0.2602,
+          "first20_ret": -0.03,
+          "last40_ret": -0.385,
+          "acc": 0.1759
+        },
+        {
+          "seg_idx": 3,
+          "name": "Seg3_R1_Rev",
+          "n_events": 92,
+          "mean_ret": -0.262,
+          "first20_ret": -0.555,
+          "last40_ret": -0.0925,
+          "acc": 0.1957
+        },
+        {
+          "seg_idx": 4,
+          "name": "Seg4_R2_Shift",
+          "n_events": 109,
+          "mean_ret": -0.2128,
+          "first20_ret": -0.27,
+          "last40_ret": -0.0875,
+          "acc": 0.1927
+        },
+        {
+          "seg_idx": 5,
+          "name": "Seg5_R1_Comp",
+          "n_events": 110,
+          "mean_ret": -0.1964,
+          "first20_ret": -0.29,
+          "last40_ret": -0.2525,
+          "acc": 0.1909
+        }
+      ]
+    },
+    {
+      "model": "Stream_AC_GRU_ParamMatched",
+      "seed": 2,
+      "param_count": 66589,
+      "grad_updates": 239998,
+      "total_steps": 120000,
+      "elapsed_s": 119.1,
+      "steps_per_sec": 1007.5,
+      "overall_mean_ret": -0.2289,
+      "seg0_steps_to_020": 15294,
+      "seg1_ay_first20_ret": -0.195,
+      "seg2_first20_ret": -0.41,
+      "seg3_r1_savings": 0.135,
+      "seg4_shift_mean_ret": -0.1842,
+      "seg5_by_probe_ret": -0.06,
+      "max_abs_weight": 0.6698,
+      "n_nan": 0,
+      "n_inf": 0,
+      "segments": [
+        {
+          "seg_idx": 0,
+          "name": "Seg0_R1",
+          "n_events": 183,
+          "mean_ret": -0.159,
+          "first20_ret": -0.36,
+          "last40_ret": -0.01,
+          "acc": 0.2404
+        },
+        {
+          "seg_idx": 1,
+          "name": "Seg1_R1_Reval",
+          "n_events": 99,
+          "mean_ret": -0.2222,
+          "first20_ret": -0.1,
+          "last40_ret": -0.2675,
+          "acc": 0.1919
+        },
+        {
+          "seg_idx": 2,
+          "name": "Seg2_R2",
+          "n_events": 108,
+          "mean_ret": -0.3398,
+          "first20_ret": -0.41,
+          "last40_ret": -0.3275,
+          "acc": 0.1389
+        },
+        {
+          "seg_idx": 3,
+          "name": "Seg3_R1_Rev",
+          "n_events": 81,
+          "mean_ret": -0.3111,
+          "first20_ret": -0.225,
+          "last40_ret": -0.315,
+          "acc": 0.1605
+        },
+        {
+          "seg_idx": 4,
+          "name": "Seg4_R2_Shift",
+          "n_events": 95,
+          "mean_ret": -0.1842,
+          "first20_ret": -0.34,
+          "last40_ret": -0.2175,
+          "acc": 0.2105
+        },
+        {
+          "seg_idx": 5,
+          "name": "Seg5_R1_Comp",
+          "n_events": 99,
+          "mean_ret": -0.2192,
+          "first20_ret": -0.125,
+          "last40_ret": -0.28,
+          "acc": 0.2121
+        }
+      ]
+    },
+    {
+      "model": "Stream_AC_ParamMatched",
+      "seed": 2,
+      "param_count": 45837,
+      "grad_updates": 239998,
+      "total_steps": 120000,
+      "elapsed_s": 124.74,
+      "steps_per_sec": 962.0,
+      "overall_mean_ret": -0.246,
+      "seg0_steps_to_020": 23860,
+      "seg1_ay_first20_ret": -0.385,
+      "seg2_first20_ret": -0.245,
+      "seg3_r1_savings": -0.435,
+      "seg4_shift_mean_ret": -0.4769,
+      "seg5_by_probe_ret": -0.55,
+      "max_abs_weight": 0.4324,
+      "n_nan": 0,
+      "n_inf": 0,
+      "segments": [
+        {
+          "seg_idx": 0,
+          "name": "Seg0_R1",
+          "n_events": 197,
+          "mean_ret": -0.0624,
+          "first20_ret": -0.17,
+          "last40_ret": 0.005,
+          "acc": 0.2792
+        },
+        {
+          "seg_idx": 1,
+          "name": "Seg1_R1_Reval",
+          "n_events": 132,
+          "mean_ret": -0.0644,
+          "first20_ret": 0.135,
+          "last40_ret": -0.0075,
+          "acc": 0.2803
+        },
+        {
+          "seg_idx": 2,
+          "name": "Seg2_R2",
+          "n_events": 133,
+          "mean_ret": -0.2353,
+          "first20_ret": -0.245,
+          "last40_ret": -0.31,
+          "acc": 0.1579
+        },
+        {
+          "seg_idx": 3,
+          "name": "Seg3_R1_Rev",
+          "n_events": 78,
+          "mean_ret": -0.4987,
+          "first20_ret": -0.605,
+          "last40_ret": -0.555,
+          "acc": 0.0897
+        },
+        {
+          "seg_idx": 4,
+          "name": "Seg4_R2_Shift",
+          "n_events": 78,
+          "mean_ret": -0.4769,
+          "first20_ret": -0.68,
+          "last40_ret": -0.4975,
+          "acc": 0.1282
+        },
+        {
+          "seg_idx": 5,
+          "name": "Seg5_R1_Comp",
+          "n_events": 77,
+          "mean_ret": -0.5558,
+          "first20_ret": -0.485,
+          "last40_ret": -0.5925,
+          "acc": 0.0649
+        }
+      ]
+    },
+    {
+      "model": "UEB5_Full",
+      "seed": 2,
+      "param_count": 27087,
+      "grad_updates": 266118,
+      "total_steps": 120000,
+      "elapsed_s": 106.87,
+      "steps_per_sec": 1122.9,
+      "overall_mean_ret": -0.2827,
+      "seg0_steps_to_020": 30000,
+      "seg1_ay_first20_ret": -0.22,
+      "seg2_first20_ret": -0.245,
+      "seg3_r1_savings": 0.05,
+      "seg4_shift_mean_ret": -0.3673,
+      "seg5_by_probe_ret": -0.5471,
+      "max_abs_weight": 2.078,
+      "n_nan": 0,
+      "n_inf": 0,
+      "segments": [
+        {
+          "seg_idx": 0,
+          "name": "Seg0_R1",
+          "n_events": 169,
+          "mean_ret": -0.2249,
+          "first20_ret": -0.175,
+          "last40_ret": -0.2925,
+          "acc": 0.2012
+        },
+        {
+          "seg_idx": 1,
+          "name": "Seg1_R1_Reval",
+          "n_events": 100,
+          "mean_ret": -0.235,
+          "first20_ret": -0.03,
+          "last40_ret": -0.22,
+          "acc": 0.2
+        },
+        {
+          "seg_idx": 2,
+          "name": "Seg2_R2",
+          "n_events": 96,
+          "mean_ret": -0.3281,
+          "first20_ret": -0.245,
+          "last40_ret": -0.4125,
+          "acc": 0.1667
+        },
+        {
+          "seg_idx": 3,
+          "name": "Seg3_R1_Rev",
+          "n_events": 86,
+          "mean_ret": -0.2442,
+          "first20_ret": -0.125,
+          "last40_ret": -0.2675,
+          "acc": 0.186
+        },
+        {
+          "seg_idx": 4,
+          "name": "Seg4_R2_Shift",
+          "n_events": 101,
+          "mean_ret": -0.3673,
+          "first20_ret": -0.53,
+          "last40_ret": -0.515,
+          "acc": 0.1188
+        },
+        {
+          "seg_idx": 5,
+          "name": "Seg5_R1_Comp",
+          "n_events": 94,
+          "mean_ret": -0.3351,
+          "first20_ret": -0.34,
+          "last40_ret": -0.3375,
+          "acc": 0.1489
+        }
+      ]
+    },
+    {
+      "model": "UEB5_NoNeuronMeta",
+      "seed": 2,
+      "param_count": 27087,
+      "grad_updates": 266285,
+      "total_steps": 120000,
+      "elapsed_s": 104.81,
+      "steps_per_sec": 1145.0,
+      "overall_mean_ret": -0.3078,
+      "seg0_steps_to_020": 30000,
+      "seg1_ay_first20_ret": -0.3,
+      "seg2_first20_ret": -0.175,
+      "seg3_r1_savings": 0.065,
+      "seg4_shift_mean_ret": -0.2821,
+      "seg5_by_probe_ret": -0.3593,
+      "max_abs_weight": 2.0222,
+      "n_nan": 0,
+      "n_inf": 0,
+      "segments": [
+        {
+          "seg_idx": 0,
+          "name": "Seg0_R1",
+          "n_events": 165,
+          "mean_ret": -0.3115,
+          "first20_ret": -0.055,
+          "last40_ret": -0.41,
+          "acc": 0.1455
+        },
+        {
+          "seg_idx": 1,
+          "name": "Seg1_R1_Reval",
+          "n_events": 87,
+          "mean_ret": -0.392,
+          "first20_ret": -0.46,
+          "last40_ret": -0.365,
+          "acc": 0.1494
+        },
+        {
+          "seg_idx": 2,
+          "name": "Seg2_R2",
+          "n_events": 109,
+          "mean_ret": -0.2495,
+          "first20_ret": -0.175,
+          "last40_ret": -0.27,
+          "acc": 0.1927
+        },
+        {
+          "seg_idx": 3,
+          "name": "Seg3_R1_Rev",
+          "n_events": 81,
+          "mean_ret": -0.3,
+          "first20_ret": 0.01,
+          "last40_ret": -0.375,
+          "acc": 0.1728
+        },
+        {
+          "seg_idx": 4,
+          "name": "Seg4_R2_Shift",
+          "n_events": 95,
+          "mean_ret": -0.2821,
+          "first20_ret": -0.075,
+          "last40_ret": -0.47,
+          "acc": 0.1895
+        },
+        {
+          "seg_idx": 5,
+          "name": "Seg5_R1_Comp",
+          "n_events": 92,
+          "mean_ret": -0.3239,
+          "first20_ret": -0.51,
+          "last40_ret": -0.2925,
+          "acc": 0.163
+        }
+      ]
+    },
+    {
+      "model": "UEB5_NoReplay",
+      "seed": 2,
+      "param_count": 27087,
+      "grad_updates": 239998,
+      "total_steps": 120000,
+      "elapsed_s": 100.02,
+      "steps_per_sec": 1199.7,
+      "overall_mean_ret": -0.2716,
+      "seg0_steps_to_020": 30000,
+      "seg1_ay_first20_ret": 0.06,
+      "seg2_first20_ret": -0.25,
+      "seg3_r1_savings": 0.305,
+      "seg4_shift_mean_ret": -0.3705,
+      "seg5_by_probe_ret": -0.0833,
+      "max_abs_weight": 2.2192,
+      "n_nan": 0,
+      "n_inf": 0,
+      "segments": [
+        {
+          "seg_idx": 0,
+          "name": "Seg0_R1",
+          "n_events": 181,
+          "mean_ret": -0.2608,
+          "first20_ret": -0.36,
+          "last40_ret": -0.28,
+          "acc": 0.1823
+        },
+        {
+          "seg_idx": 1,
+          "name": "Seg1_R1_Reval",
+          "n_events": 103,
+          "mean_ret": -0.1388,
+          "first20_ret": -0.29,
+          "last40_ret": -0.045,
+          "acc": 0.2524
+        },
+        {
+          "seg_idx": 2,
+          "name": "Seg2_R2",
+          "n_events": 96,
+          "mean_ret": -0.3385,
+          "first20_ret": -0.25,
+          "last40_ret": -0.305,
+          "acc": 0.1667
+        },
+        {
+          "seg_idx": 3,
+          "name": "Seg3_R1_Rev",
+          "n_events": 88,
+          "mean_ret": -0.275,
+          "first20_ret": -0.055,
+          "last40_ret": -0.505,
+          "acc": 0.1705
+        },
+        {
+          "seg_idx": 4,
+          "name": "Seg4_R2_Shift",
+          "n_events": 95,
+          "mean_ret": -0.3705,
+          "first20_ret": -0.34,
+          "last40_ret": -0.47,
+          "acc": 0.1263
+        },
+        {
+          "seg_idx": 5,
+          "name": "Seg5_R1_Comp",
+          "n_events": 92,
+          "mean_ret": -0.2663,
+          "first20_ret": -0.135,
+          "last40_ret": -0.3,
+          "acc": 0.1848
+        }
+      ]
+    },
+    {
+      "model": "UEB5_NoDecouple",
+      "seed": 2,
+      "param_count": 21917,
+      "grad_updates": 266096,
+      "total_steps": 120000,
+      "elapsed_s": 96.11,
+      "steps_per_sec": 1248.6,
+      "overall_mean_ret": -0.2575,
+      "seg0_steps_to_020": 30000,
+      "seg1_ay_first20_ret": -0.15,
+      "seg2_first20_ret": -0.435,
+      "seg3_r1_savings": 0.005,
+      "seg4_shift_mean_ret": -0.1726,
+      "seg5_by_probe_ret": -0.0074,
+      "max_abs_weight": 1.9232,
+      "n_nan": 0,
+      "n_inf": 0,
+      "segments": [
+        {
+          "seg_idx": 0,
+          "name": "Seg0_R1",
+          "n_events": 140,
+          "mean_ret": -0.4114,
+          "first20_ret": -0.275,
+          "last40_ret": -0.5375,
+          "acc": 0.15
+        },
+        {
+          "seg_idx": 1,
+          "name": "Seg1_R1_Reval",
+          "n_events": 93,
+          "mean_ret": -0.3065,
+          "first20_ret": -0.27,
+          "last40_ret": -0.2475,
+          "acc": 0.1935
+        },
+        {
+          "seg_idx": 2,
+          "name": "Seg2_R2",
+          "n_events": 109,
+          "mean_ret": -0.2624,
+          "first20_ret": -0.435,
+          "last40_ret": -0.2925,
+          "acc": 0.1835
+        },
+        {
+          "seg_idx": 3,
+          "name": "Seg3_R1_Rev",
+          "n_events": 89,
+          "mean_ret": -0.2169,
+          "first20_ret": -0.27,
+          "last40_ret": -0.1825,
+          "acc": 0.191
+        },
+        {
+          "seg_idx": 4,
+          "name": "Seg4_R2_Shift",
+          "n_events": 117,
+          "mean_ret": -0.1726,
+          "first20_ret": -0.27,
+          "last40_ret": -0.275,
+          "acc": 0.2051
+        },
+        {
+          "seg_idx": 5,
+          "name": "Seg5_R1_Comp",
+          "n_events": 104,
+          "mean_ret": -0.1317,
+          "first20_ret": -0.315,
+          "last40_ret": -0.0425,
+          "acc": 0.25
+        }
+      ]
+    },
+    {
+      "model": "Stream_AC_GRU_ParamMatched",
+      "seed": 3,
+      "param_count": 66589,
+      "grad_updates": 239998,
+      "total_steps": 120000,
+      "elapsed_s": 117.87,
+      "steps_per_sec": 1018.1,
+      "overall_mean_ret": -0.4043,
+      "seg0_steps_to_020": 30000,
+      "seg1_ay_first20_ret": -0.365,
+      "seg2_first20_ret": -0.535,
+      "seg3_r1_savings": -0.55,
+      "seg4_shift_mean_ret": -0.6789,
+      "seg5_by_probe_ret": -0.6333,
+      "max_abs_weight": 0.6695,
+      "n_nan": 0,
+      "n_inf": 0,
+      "segments": [
+        {
+          "seg_idx": 0,
+          "name": "Seg0_R1",
+          "n_events": 175,
+          "mean_ret": -0.1634,
+          "first20_ret": -0.125,
+          "last40_ret": -0.22,
+          "acc": 0.2343
+        },
+        {
+          "seg_idx": 1,
+          "name": "Seg1_R1_Reval",
+          "n_events": 95,
+          "mean_ret": -0.2853,
+          "first20_ret": -0.245,
+          "last40_ret": -0.34,
+          "acc": 0.1684
+        },
+        {
+          "seg_idx": 2,
+          "name": "Seg2_R2",
+          "n_events": 96,
+          "mean_ret": -0.4229,
+          "first20_ret": -0.535,
+          "last40_ret": -0.4,
+          "acc": 0.125
+        },
+        {
+          "seg_idx": 3,
+          "name": "Seg3_R1_Rev",
+          "n_events": 75,
+          "mean_ret": -0.5453,
+          "first20_ret": -0.675,
+          "last40_ret": -0.495,
+          "acc": 0.0533
+        },
+        {
+          "seg_idx": 4,
+          "name": "Seg4_R2_Shift",
+          "n_events": 71,
+          "mean_ret": -0.6789,
+          "first20_ret": -0.63,
+          "last40_ret": -0.7275,
+          "acc": 0.0423
+        },
+        {
+          "seg_idx": 5,
+          "name": "Seg5_R1_Comp",
+          "n_events": 64,
+          "mean_ret": -0.7422,
+          "first20_ret": -0.755,
+          "last40_ret": -0.7675,
+          "acc": 0.0625
+        }
+      ]
+    },
+    {
+      "model": "Stream_AC_ParamMatched",
+      "seed": 3,
+      "param_count": 45837,
+      "grad_updates": 239998,
+      "total_steps": 120000,
+      "elapsed_s": 123.64,
+      "steps_per_sec": 970.6,
+      "overall_mean_ret": -0.2001,
+      "seg0_steps_to_020": 30000,
+      "seg1_ay_first20_ret": -0.33,
+      "seg2_first20_ret": -0.215,
+      "seg3_r1_savings": -0.015,
+      "seg4_shift_mean_ret": -0.2505,
+      "seg5_by_probe_ret": 0.1667,
+      "max_abs_weight": 0.4559,
+      "n_nan": 0,
+      "n_inf": 0,
+      "segments": [
+        {
+          "seg_idx": 0,
+          "name": "Seg0_R1",
+          "n_events": 185,
+          "mean_ret": -0.1578,
+          "first20_ret": -0.205,
+          "last40_ret": -0.1,
+          "acc": 0.227
+        },
+        {
+          "seg_idx": 1,
+          "name": "Seg1_R1_Reval",
+          "n_events": 131,
+          "mean_ret": -0.0756,
+          "first20_ret": 0.32,
+          "last40_ret": -0.1725,
+          "acc": 0.2672
+        },
+        {
+          "seg_idx": 2,
+          "name": "Seg2_R2",
+          "n_events": 110,
+          "mean_ret": -0.2782,
+          "first20_ret": -0.215,
+          "last40_ret": -0.195,
+          "acc": 0.1455
+        },
+        {
+          "seg_idx": 3,
+          "name": "Seg3_R1_Rev",
+          "n_events": 82,
+          "mean_ret": -0.2671,
+          "first20_ret": -0.22,
+          "last40_ret": -0.3175,
+          "acc": 0.1951
+        },
+        {
+          "seg_idx": 4,
+          "name": "Seg4_R2_Shift",
+          "n_events": 103,
+          "mean_ret": -0.2505,
+          "first20_ret": -0.525,
+          "last40_ret": -0.15,
+          "acc": 0.2039
+        },
+        {
+          "seg_idx": 5,
+          "name": "Seg5_R1_Comp",
+          "n_events": 93,
+          "mean_ret": -0.2527,
+          "first20_ret": -0.22,
+          "last40_ret": -0.28,
+          "acc": 0.1935
+        }
+      ]
+    },
+    {
+      "model": "UEB5_Full",
+      "seed": 3,
+      "param_count": 27087,
+      "grad_updates": 266365,
+      "total_steps": 120000,
+      "elapsed_s": 110.13,
+      "steps_per_sec": 1089.6,
+      "overall_mean_ret": -0.2877,
+      "seg0_steps_to_020": 30000,
+      "seg1_ay_first20_ret": -0.2,
+      "seg2_first20_ret": -0.22,
+      "seg3_r1_savings": -0.215,
+      "seg4_shift_mean_ret": -0.2736,
+      "seg5_by_probe_ret": -0.1385,
+      "max_abs_weight": 1.8911,
+      "n_nan": 0,
+      "n_inf": 0,
+      "segments": [
+        {
+          "seg_idx": 0,
+          "name": "Seg0_R1",
+          "n_events": 164,
+          "mean_ret": -0.3238,
+          "first20_ret": -0.215,
+          "last40_ret": -0.4675,
+          "acc": 0.1524
+        },
+        {
+          "seg_idx": 1,
+          "name": "Seg1_R1_Reval",
+          "n_events": 96,
+          "mean_ret": -0.3115,
+          "first20_ret": -0.365,
+          "last40_ret": -0.29,
+          "acc": 0.1562
+        },
+        {
+          "seg_idx": 2,
+          "name": "Seg2_R2",
+          "n_events": 111,
+          "mean_ret": -0.3712,
+          "first20_ret": -0.22,
+          "last40_ret": -0.35,
+          "acc": 0.1171
+        },
+        {
+          "seg_idx": 3,
+          "name": "Seg3_R1_Rev",
+          "n_events": 101,
+          "mean_ret": -0.1446,
+          "first20_ret": -0.43,
+          "last40_ret": -0.075,
+          "acc": 0.2178
+        },
+        {
+          "seg_idx": 4,
+          "name": "Seg4_R2_Shift",
+          "n_events": 106,
+          "mean_ret": -0.2736,
+          "first20_ret": -0.17,
+          "last40_ret": -0.1825,
+          "acc": 0.1509
+        },
+        {
+          "seg_idx": 5,
+          "name": "Seg5_R1_Comp",
+          "n_events": 99,
+          "mean_ret": -0.2727,
+          "first20_ret": -0.245,
+          "last40_ret": -0.3275,
+          "acc": 0.1919
+        }
+      ]
+    },
+    {
+      "model": "UEB5_NoNeuronMeta",
+      "seed": 3,
+      "param_count": 27087,
+      "grad_updates": 266365,
+      "total_steps": 120000,
+      "elapsed_s": 109.18,
+      "steps_per_sec": 1099.1,
+      "overall_mean_ret": -0.2877,
+      "seg0_steps_to_020": 30000,
+      "seg1_ay_first20_ret": -0.2,
+      "seg2_first20_ret": -0.22,
+      "seg3_r1_savings": -0.215,
+      "seg4_shift_mean_ret": -0.2736,
+      "seg5_by_probe_ret": -0.1385,
+      "max_abs_weight": 1.8911,
+      "n_nan": 0,
+      "n_inf": 0,
+      "segments": [
+        {
+          "seg_idx": 0,
+          "name": "Seg0_R1",
+          "n_events": 164,
+          "mean_ret": -0.3238,
+          "first20_ret": -0.215,
+          "last40_ret": -0.4675,
+          "acc": 0.1524
+        },
+        {
+          "seg_idx": 1,
+          "name": "Seg1_R1_Reval",
+          "n_events": 96,
+          "mean_ret": -0.3115,
+          "first20_ret": -0.365,
+          "last40_ret": -0.29,
+          "acc": 0.1562
+        },
+        {
+          "seg_idx": 2,
+          "name": "Seg2_R2",
+          "n_events": 111,
+          "mean_ret": -0.3712,
+          "first20_ret": -0.22,
+          "last40_ret": -0.35,
+          "acc": 0.1171
+        },
+        {
+          "seg_idx": 3,
+          "name": "Seg3_R1_Rev",
+          "n_events": 101,
+          "mean_ret": -0.1446,
+          "first20_ret": -0.43,
+          "last40_ret": -0.075,
+          "acc": 0.2178
+        },
+        {
+          "seg_idx": 4,
+          "name": "Seg4_R2_Shift",
+          "n_events": 106,
+          "mean_ret": -0.2736,
+          "first20_ret": -0.17,
+          "last40_ret": -0.1825,
+          "acc": 0.1509
+        },
+        {
+          "seg_idx": 5,
+          "name": "Seg5_R1_Comp",
+          "n_events": 99,
+          "mean_ret": -0.2727,
+          "first20_ret": -0.245,
+          "last40_ret": -0.3275,
+          "acc": 0.1919
+        }
+      ]
+    },
+    {
+      "model": "UEB5_NoReplay",
+      "seed": 3,
+      "param_count": 27087,
+      "grad_updates": 239998,
+      "total_steps": 120000,
+      "elapsed_s": 102.78,
+      "steps_per_sec": 1167.6,
+      "overall_mean_ret": -0.2553,
+      "seg0_steps_to_020": 30000,
+      "seg1_ay_first20_ret": -0.385,
+      "seg2_first20_ret": -0.08,
+      "seg3_r1_savings": -0.075,
+      "seg4_shift_mean_ret": -0.1596,
+      "seg5_by_probe_ret": 0.0423,
+      "max_abs_weight": 2.4423,
+      "n_nan": 0,
+      "n_inf": 0,
+      "segments": [
+        {
+          "seg_idx": 0,
+          "name": "Seg0_R1",
+          "n_events": 166,
+          "mean_ret": -0.3066,
+          "first20_ret": -0.265,
+          "last40_ret": -0.22,
+          "acc": 0.1506
+        },
+        {
+          "seg_idx": 1,
+          "name": "Seg1_R1_Reval",
+          "n_events": 104,
+          "mean_ret": -0.1875,
+          "first20_ret": -0.27,
+          "last40_ret": -0.105,
+          "acc": 0.2308
+        },
+        {
+          "seg_idx": 2,
+          "name": "Seg2_R2",
+          "n_events": 107,
+          "mean_ret": -0.3037,
+          "first20_ret": -0.08,
+          "last40_ret": -0.305,
+          "acc": 0.1589
+        },
+        {
+          "seg_idx": 3,
+          "name": "Seg3_R1_Rev",
+          "n_events": 86,
+          "mean_ret": -0.2791,
+          "first20_ret": -0.34,
+          "last40_ret": -0.1875,
+          "acc": 0.186
+        },
+        {
+          "seg_idx": 4,
+          "name": "Seg4_R2_Shift",
+          "n_events": 104,
+          "mean_ret": -0.1596,
+          "first20_ret": 0.085,
+          "last40_ret": -0.1625,
+          "acc": 0.2404
+        },
+        {
+          "seg_idx": 5,
+          "name": "Seg5_R1_Comp",
+          "n_events": 104,
+          "mean_ret": -0.2673,
+          "first20_ret": -0.385,
+          "last40_ret": -0.125,
+          "acc": 0.1635
+        }
+      ]
+    },
+    {
+      "model": "UEB5_NoDecouple",
+      "seed": 3,
+      "param_count": 21917,
+      "grad_updates": 265774,
+      "total_steps": 120000,
+      "elapsed_s": 96.64,
+      "steps_per_sec": 1241.7,
+      "overall_mean_ret": -0.1776,
+      "seg0_steps_to_020": 30000,
+      "seg1_ay_first20_ret": -0.405,
+      "seg2_first20_ret": -0.1,
+      "seg3_r1_savings": -0.09,
+      "seg4_shift_mean_ret": -0.0953,
+      "seg5_by_probe_ret": -0.1645,
+      "max_abs_weight": 1.8999,
+      "n_nan": 0,
+      "n_inf": 0,
+      "segments": [
+        {
+          "seg_idx": 0,
+          "name": "Seg0_R1",
+          "n_events": 164,
+          "mean_ret": -0.3573,
+          "first20_ret": -0.18,
+          "last40_ret": -0.335,
+          "acc": 0.122
+        },
+        {
+          "seg_idx": 1,
+          "name": "Seg1_R1_Reval",
+          "n_events": 121,
+          "mean_ret": -0.1736,
+          "first20_ret": -0.15,
+          "last40_ret": -0.145,
+          "acc": 0.2149
+        },
+        {
+          "seg_idx": 2,
+          "name": "Seg2_R2",
+          "n_events": 117,
+          "mean_ret": -0.2402,
+          "first20_ret": -0.1,
+          "last40_ret": -0.5325,
+          "acc": 0.1966
+        },
+        {
+          "seg_idx": 3,
+          "name": "Seg3_R1_Rev",
+          "n_events": 119,
+          "mean_ret": 0.0202,
+          "first20_ret": -0.27,
+          "last40_ret": 0.2275,
+          "acc": 0.3361
+        },
+        {
+          "seg_idx": 4,
+          "name": "Seg4_R2_Shift",
+          "n_events": 129,
+          "mean_ret": -0.0953,
+          "first20_ret": -0.38,
+          "last40_ret": -0.2525,
+          "acc": 0.2481
+        },
+        {
+          "seg_idx": 5,
+          "name": "Seg5_R1_Comp",
+          "n_events": 109,
+          "mean_ret": -0.1578,
+          "first20_ret": -0.17,
+          "last40_ret": -0.2225,
+          "acc": 0.2385
+        }
+      ]
+    }
+  ]
+}

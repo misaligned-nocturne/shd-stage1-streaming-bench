@@ -1,0 +1,135 @@
+{
+  "mode": "phase0_gate0",
+  "elapsed_s": 84.51,
+  "phase0_all_pass": true,
+  "gate0_all_pass": true,
+  "overall_pass": true,
+  "phase0": {
+    "A": {
+      "name": "SubTest_A_Cerebellum",
+      "beta_rms": 0.002,
+      "s_u": 0.5,
+      "r2_accel": 0.919,
+      "r2_brake": 0.9011,
+      "n_brake_samples": 444,
+      "base_mse": 0.020318,
+      "rot35_mse": 0.025754,
+      "rot_to_base_ratio": 1.2676,
+      "pass": true
+    },
+    "B": {
+      "name": "SubTest_B_Metaplasticity_Resonance",
+      "cold_start_max_m": 0.0,
+      "stageA_slow_mean_m": 0.8837,
+      "cos_cR1_cR2": -0.3281,
+      "revisit_best_cos": 0.9275,
+      "pulses_to_cos085": 2,
+      "pass": true
+    },
+    "C": {
+      "name": "SubTest_C_Orthogonal_Revaluation",
+      "u2_zeroshot_acc_dyna": 0.6,
+      "u2_zeroshot_acc_td_lam090": 0.0,
+      "revaluation_margin": 0.6,
+      "acq_eps_dyna": 14.0,
+      "acq_eps_td_lam090": 13.4,
+      "pass": true
+    }
+  },
+  "gate0": {
+    "G0_1_reward_scale_invariance": {
+      "max_action_diff_037x": 0.0,
+      "nonzero_reward_events_seen": 27,
+      "pass": true
+    },
+    "G0_2_geometry_antisym_odd_blind": {
+      "min_pair_base_seg4": 0.121,
+      "worst_drift_pair": 0.113,
+      "min_edge_clearance_21pairs": 0.031,
+      "min_8corridor_nontarget_dist": 0.0673,
+      "norm_range": [
+        0.1368,
+        0.1741
+      ],
+      "m0_m1_origin_deg": 116.47,
+      "m0_m1_rel_H_dist": [
+        0.1304,
+        0.1593
+      ],
+      "target_max_pair_deg": 139.35,
+      "P0_ortho_err": 1.1920928955078125e-07,
+      "P0_max_abs_entry": 0.65,
+      "cues_max_abs_cos": 0.1413,
+      "cues_min_sum_norm": 2.3589,
+      "odd_bilinear_pos_only_neg_acc": 0.4167,
+      "seg1_blind_single_relay_acc": 0.518,
+      "pass": true
+    },
+    "G0_3_distractor_penetration_deep_cue": {
+      "g_cue_mean": 0.9081,
+      "g_rho090_dist_mean": 0.9998,
+      "g_white_noise_mean": 0.0333,
+      "cue_dist_g_coh_sep": 0.0918,
+      "e_innov_dist_to_cue_ratio": 0.3648,
+      "n_50step_samples": 260,
+      "h_deep_50step_4way_acc": 0.9487,
+      "h_deep_70step_4way_acc": 0.7778,
+      "memoryless_50step_4way_acc": 0.2051,
+      "pass": true
+    },
+    "G0_4_continuity_smuggling_antislack": {
+      "reset_calls": 1,
+      "max_q_jump": 0.7584,
+      "blind33_expected_ret": 0.0667,
+      "blind33_norm_ret": 0.1005,
+      "fullobs_age20_probe_trials": 180,
+      "fullobs_age20_4way_mlp_acc": 0.2364,
+      "completions_12k_random": 69,
+      "timeout_window_steps": 300,
+      "r_per_300_explore": -0.3775,
+      "r_per_300_idle": -0.9,
+      "r_per_300_hide_after_1": -0.8875,
+      "margin_vs_idle": 0.5225,
+      "margin_vs_hide": 0.51,
+      "pass": true
+    },
+    "G0_5_free_control_chain_horizon": {
+      "n_chains_measured": 196,
+      "mean_chain_steps": 76.3,
+      "pass": true
+    },
+    "G0_6_param_aux_gru_parity": {
+      "param_counts": {
+        "Stream_AC_GRU_ParamMatched": 66589,
+        "Stream_AC_ParamMatched": 45837,
+        "UEB5_Full": 27087,
+        "UEB5_NoNeuronMeta": 27087,
+        "UEB5_NoReplay": 27087,
+        "UEB5_NoDecouple": 21917
+      },
+      "aux_trunk_grad_delta_50steps_r0": {
+        "UEB5_NoDecouple": 0.02257,
+        "Stream_AC_ParamMatched": 0.01241,
+        "Stream_AC_GRU_ParamMatched": 0.008925
+      },
+      "gru_weight_delta_200steps": 0.017932,
+      "replay_store_bytes": 52768,
+      "b_apical_init_max": 0.0,
+      "pass": true
+    },
+    "G0_7_empirical_budget_projection": {
+      "steps_per_sec_5k_concurrent": {
+        "Stream_AC_GRU_ParamMatched": 1045.3,
+        "Stream_AC_ParamMatched": 1033.6,
+        "UEB5_Full": 1362.4,
+        "UEB5_NoNeuronMeta": 1345.4,
+        "UEB5_NoReplay": 1201.0,
+        "UEB5_NoDecouple": 1288.5
+      },
+      "wall_5k_all6_2worker_s": 12.7,
+      "total_steps_per_run": 120000,
+      "projected_real_2worker_min": 15.24,
+      "pass": true
+    }
+  }
+}
